@@ -852,6 +852,188 @@
     }
 
     .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Parent Pending Requests Banner */
+    .requests-banner {
+      background: linear-gradient(135deg, #fff1f2, #fffbeb);
+      border: 2px solid var(--rose-200);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-md);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .requests-banner.has-items { display: flex; }
+
+    .requests-banner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--rose-700);
+    }
+
+    .req-row {
+      background: #fff;
+      border: 1px solid var(--rose-200);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .req-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .req-reason { font-size: 14px; font-weight: 800; color: var(--text-main); }
+    .req-time { font-size: 11px; font-weight: 600; color: var(--text-muted); }
+
+    .req-actions { display: flex; gap: 8px; }
+
+    .btn-approve {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--emerald-600);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .btn-dismiss {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Rosie Kid Mode Shell */
+    .rosie-shell {
+      display: none;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #fff1f2 0%, #f4f6fb 45%);
+    }
+
+    .rosie-shell.unlocked { display: block; }
+
+    .rosie-container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 18px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .rosie-hero {
+      background: #fff;
+      border: 2px solid var(--rose-200);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rosie-big-stars {
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--rose-600);
+      line-height: 1;
+    }
+
+    .rosie-req-card {
+      background: #fff;
+      border: 1.5px solid var(--border-light);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rosie-req-card h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--rose-700);
+    }
+
+    .rosie-cap-pill {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--rose-50);
+      color: var(--rose-700);
+      border: 1px solid var(--rose-200);
+    }
+
+    .rosie-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .rosie-chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      background: var(--rose-50);
+      color: var(--rose-700);
+      border: 1.5px solid var(--rose-200);
+    }
+
+    .rosie-chip.selected {
+      background: var(--rose-600);
+      color: #fff;
+      border-color: var(--rose-600);
+    }
+
+    .rosie-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-light);
+      font-size: 15px;
+    }
+
+    .rosie-input:focus {
+      outline: none;
+      border-color: var(--rose-500);
+    }
+
+    .rosie-send-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--rose-500), var(--rose-600));
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    }
+
+    .rosie-send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
   </style>
 </head>
 <body>
@@ -861,7 +1043,7 @@
     <form class="lock-card" onsubmit="submitPasscode(event)">
       <div class="lock-icon">🔒</div>
       <h1>Family Chart Locked</h1>
-      <p>Enter your family passcode to unlock Rosie &amp; Zander's chart and diary.</p>
+      <p>Enter your parent passcode or Rosie's PIN.</p>
       <input
         id="passcodeInput"
         class="lock-input"
@@ -898,6 +1080,14 @@
     </header>
 
     <main class="container">
+      <!-- Pending Star Requests from Rosie -->
+      <section id="requestsBanner" class="requests-banner">
+        <div class="requests-banner-head">
+          <span>⭐ Rosie's Star Requests</span>
+        </div>
+        <div id="requestsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </section>
+
       <!-- Side-by-side child cards -->
       <section class="kids-grid">
         <!-- Rosie -->
@@ -1028,6 +1218,77 @@
     </main>
   </div>
 
+  <!-- Rosie Kid Mode Shell -->
+  <div id="rosieShell" class="rosie-shell">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-icon">👧</div>
+          <div>
+            <h1 class="brand-title">Rosie's Stars</h1>
+            <div class="brand-sub">Kid Mode</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" onclick="lockApp()">🔒 Lock</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="rosie-container">
+      <section class="rosie-hero">
+        <div class="rosie-big-stars"><span id="kidRosieStars">0</span> ⭐</div>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="kidRosieProgressText">0 / 20 stars</span>
+            <span id="kidRosieRewardName">🎁 Reward</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="kidRosieBar" style="width: 0%; background: linear-gradient(90deg, var(--rose-500), #fb7185);"></div>
+          </div>
+          <div class="reward-ready" id="kidRosieReady" style="display:none;">🎉 Reward unlocked! Tell Mum &amp; Dad!</div>
+        </div>
+      </section>
+
+      <section class="rosie-req-card">
+        <h2>Ask for a Star ⭐</h2>
+        <span id="rosieCapPill" class="rosie-cap-pill">3 of 3 requests left today</span>
+        <div class="rosie-chips" id="rosieChips">
+          <button type="button" class="rosie-chip" onclick="selectRosieChip(this, 'Tidied my room')">🧹 Tidied my room</button>
+          <button type="button" class="rosie-chip" onclick="selectRosieChip(this, 'Did my reading')">📚 Did my reading</button>
+          <button type="button" class="rosie-chip" onclick="selectRosieChip(this, 'Helped out')">💛 Helped out</button>
+          <button type="button" class="rosie-chip" onclick="selectRosieChip(this, 'Good listening')">👂 Good listening</button>
+          <button type="button" class="rosie-chip" onclick="selectRosieChip(this, 'Being kind')">✨ Being kind</button>
+        </div>
+        <input id="rosieCustomReason" class="rosie-input" type="text" maxlength="80" placeholder="Or type what you did..." />
+        <button id="rosieSendBtn" class="rosie-send-btn" onclick="submitRosieRequest()">Send Request to Mum &amp; Dad ⭐</button>
+      </section>
+
+      <section class="rosie-req-card">
+        <h2>Waiting for Mum &amp; Dad</h2>
+        <div id="kidPendingList" class="log-list"></div>
+      </section>
+
+      <section class="rosie-req-card">
+        <h2>📝 My Recent Stars</h2>
+        <div id="kidLogList" class="log-list"></div>
+      </section>
+
+      <section class="rosie-req-card">
+        <h2>📅 What's On</h2>
+        <div class="filter-pills" id="kidFilterPills" style="padding:0;">
+          <button class="pill-btn active" data-cat="all" onclick="setKidFilter('all')">All</button>
+          <button class="pill-btn" data-cat="arbor" onclick="setKidFilter('arbor')">Arbor</button>
+          <button class="pill-btn" data-cat="school" onclick="setKidFilter('school')">St Paul's</button>
+          <button class="pill-btn" data-cat="kids" onclick="setKidFilter('kids')">Kids &amp; Family</button>
+          <button class="pill-btn" data-cat="rovers-home" onclick="setKidFilter('rovers-home')">Rovers Home</button>
+          <button class="pill-btn" data-cat="rovers-away" onclick="setKidFilter('rovers-away')">Rovers Away</button>
+        </div>
+        <div id="kidScheduleList" style="display:flex;flex-direction:column;gap:14px;"></div>
+      </section>
+    </main>
+  </div>
+
   <!-- Custom Star Modal -->
   <div class="modal-backdrop" id="customStarModal">
     <div class="modal-card">
@@ -1132,6 +1393,10 @@
           <label>Zander's Reward</label>
           <input type="text" id="setZanderReward" placeholder="e.g. Dinosaur toy / treat" />
         </div>
+        <div class="field">
+          <label>Rosie's Kid Mode PIN (must match Firebase Rules)</label>
+          <input type="text" id="setRosiePin" placeholder="e.g. 1234" />
+        </div>
       </div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closeModal('settingsModal')">Cancel</button>
@@ -1154,13 +1419,20 @@
     const PASSCODE_KEY = 'rosie_zander_vault_code';
     const DB_BASE_KEY = 'rosie_zander_db_base';
 
+    const ROLE_KEY = 'rosie_zander_role';
+    const DAILY_REQUEST_CAP = 3;
+
     let activeDbBase = localStorage.getItem(DB_BASE_KEY) || null;
     let activePasscode = localStorage.getItem(PASSCODE_KEY) || '';
+    let activeRole = localStorage.getItem(ROLE_KEY) || 'parent';
     let sseSource = null;
     let pollTimer = null;
     let isSaving = false;
     let activeFilter = 'all';
     let showPastEvents = false;
+    let pendingRequests = [];
+    let kidData = { status: { stars: 0, goal: 20, reward: 'Treat / Craft Prize', logs: [], events: [] }, requests: [], daily: { date: '', count: 0 } };
+    let kidFilter = 'all';
 
     const STARTER_EVENTS = [
       // Arbor Wraparound Bookings (from Google Calendar)
@@ -1232,6 +1504,7 @@
 
     const DEFAULT_STATE = {
       updatedAt: 0,
+      rosiePin: '',
       kids: {
         rosie: { stars: 0, goal: 20, reward: 'Treat / Craft Prize' },
         zander: { stars: 0, goal: 20, reward: 'Treat / Dino Prize' }
@@ -1246,6 +1519,10 @@
       return `/vault/${encodeURIComponent(code)}.json`;
     }
 
+    function getKidPath(pin, sub = '') {
+      return `/kid/${encodeURIComponent(pin)}${sub}.json`;
+    }
+
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1258,6 +1535,7 @@
       if (!data || typeof data !== 'object') return JSON.parse(JSON.stringify(DEFAULT_STATE));
       return {
         updatedAt: Number(data.updatedAt) || 0,
+        rosiePin: typeof data.rosiePin === 'string' ? data.rosiePin : '',
         kids: {
           rosie: {
             stars: Number(data.kids?.rosie?.stars) || 0,
@@ -1310,19 +1588,28 @@
       let sawAuthDeny = false;
       for (const base of order) {
         try {
+          // 1. Check Parent Vault
           const res = await fetch(base + getVaultPath(code), { method: 'GET', cache: 'no-store' });
           if (res.ok) {
             activeDbBase = base;
             localStorage.setItem(DB_BASE_KEY, base);
             const remoteData = await res.json();
-            return { ok: true, data: remoteData };
+            return { ok: true, role: 'parent', data: remoteData };
           }
-          if (res.status === 401 || res.status === 403) {
-            sawAuthDeny = true;
+          if (res.status === 401 || res.status === 403) sawAuthDeny = true;
+
+          // 2. Check Rosie Kid Vault
+          const kidRes = await fetch(base + getKidPath(code), { method: 'GET', cache: 'no-store' });
+          if (kidRes.ok) {
+            activeDbBase = base;
+            localStorage.setItem(DB_BASE_KEY, base);
+            const remoteKid = await kidRes.json();
+            return { ok: true, role: 'rosie', data: remoteKid };
           }
+          if (kidRes.status === 401 || kidRes.status === 403) sawAuthDeny = true;
         } catch (e) {}
       }
-      if (sawAuthDeny) return { ok: false, reason: 'Incorrect passcode (or Firebase rules not updated yet).' };
+      if (sawAuthDeny) return { ok: false, reason: 'Incorrect passcode or PIN.' };
       return { ok: false, reason: 'Could not reach Firebase — check your internet connection.' };
     }
 
@@ -1347,13 +1634,20 @@
       }
 
       activePasscode = code;
+      activeRole = check.role;
       localStorage.setItem(PASSCODE_KEY, code);
+      localStorage.setItem(ROLE_KEY, check.role);
       input.value = '';
-      unlockUI(check.data);
+      if (check.role === 'rosie') {
+        unlockRosieUI(check.data);
+      } else {
+        unlockUI(check.data);
+      }
     }
 
     async function unlockUI(initialRemoteData) {
       document.getElementById('lockScreen').style.display = 'none';
+      document.getElementById('rosieShell').classList.remove('unlocked');
       document.getElementById('appShell').classList.add('unlocked');
 
       if (initialRemoteData === null) {
@@ -1371,17 +1665,34 @@
 
       renderAll();
       setSyncStatus('live', 'Live Sync');
+      syncKidMirrorFromParent();
+      pullRosieRequests();
       startLiveStream();
       if (pollTimer) clearInterval(pollTimer);
-      pollTimer = setInterval(pullStateFromCloud, 4000);
+      pollTimer = setInterval(() => {
+        pullStateFromCloud();
+        pullRosieRequests();
+      }, 4000);
+    }
+
+    function unlockRosieUI(initialKidData) {
+      document.getElementById('lockScreen').style.display = 'none';
+      document.getElementById('appShell').classList.remove('unlocked');
+      document.getElementById('rosieShell').classList.add('unlocked');
+      applyKidData(initialKidData);
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(pullKidDataForRosie, 4000);
     }
 
     function lockApp() {
       if (sseSource) { sseSource.close(); sseSource = null; }
       if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
       activePasscode = '';
+      activeRole = 'parent';
       localStorage.removeItem(PASSCODE_KEY);
+      localStorage.removeItem(ROLE_KEY);
       document.getElementById('appShell').classList.remove('unlocked');
+      document.getElementById('rosieShell').classList.remove('unlocked');
       document.getElementById('lockScreen').style.display = 'flex';
       document.getElementById('lockError').textContent = '';
     }
@@ -1402,6 +1713,7 @@
         });
         if (res.ok) {
           setSyncStatus('live', 'Live Sync');
+          syncKidMirrorFromParent();
         } else if (res.status === 401 || res.status === 403) {
           setSyncStatus('offline', 'Passcode Rejected');
           lockApp();
@@ -1602,6 +1914,7 @@
       document.getElementById('setRosieReward').value = state.kids.rosie.reward;
       document.getElementById('setZanderGoal').value = state.kids.zander.goal;
       document.getElementById('setZanderReward').value = state.kids.zander.reward;
+      document.getElementById('setRosiePin').value = state.rosiePin || '';
       openModal('settingsModal');
     }
 
@@ -1610,9 +1923,11 @@
       state.kids.rosie.reward = document.getElementById('setRosieReward').value.trim() || 'Reward';
       state.kids.zander.goal = Math.max(1, Number(document.getElementById('setZanderGoal').value) || 20);
       state.kids.zander.reward = document.getElementById('setZanderReward').value.trim() || 'Reward';
+      state.rosiePin = document.getElementById('setRosiePin').value.trim();
       closeModal('settingsModal');
       pushStateToCloud();
-      showToast('Goals updated');
+      pullRosieRequests();
+      showToast('Goals & PIN updated');
     }
 
     function setFilter(cat) {
@@ -1781,15 +2096,311 @@
       weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
     });
 
-    // Auto-unlock if passcode already saved on this phone
+    // =========================================================
+    // Rosie Mode & Parent Request Approval
+    // =========================================================
+    async function syncKidMirrorFromParent() {
+      if (!state.rosiePin || !activeDbBase) return;
+      try {
+        const rosieLogs = (state.logs || []).filter(l => l.kid === 'rosie').slice(0, 25);
+        await fetch(activeDbBase + getKidPath(state.rosiePin, '/status'), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            stars: state.kids.rosie.stars,
+            goal: state.kids.rosie.goal,
+            reward: state.kids.rosie.reward,
+            logs: rosieLogs,
+            events: state.events || [],
+            updatedAt: Date.now()
+          })
+        });
+      } catch (e) {}
+    }
+
+    async function pullRosieRequests() {
+      if (!state.rosiePin || !activeDbBase) {
+        pendingRequests = [];
+        renderParentRequests();
+        return;
+      }
+      try {
+        const res = await fetch(activeDbBase + getKidPath(state.rosiePin, '/requests'), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        pendingRequests = Array.isArray(data) ? data : [];
+        renderParentRequests();
+      } catch (e) {}
+    }
+
+    function renderParentRequests() {
+      const banner = document.getElementById('requestsBanner');
+      const list = document.getElementById('requestsList');
+      if (!pendingRequests.length) {
+        banner.classList.remove('has-items');
+        list.innerHTML = '';
+        return;
+      }
+      banner.classList.add('has-items');
+      list.innerHTML = pendingRequests.map(req => {
+        const t = new Date(req.ts).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+        return `
+          <div class="req-row">
+            <div class="req-info">
+              <div class="req-reason">Rosie asked: "${escapeHtml(req.reason)}"</div>
+              <div class="req-time">${t}</div>
+            </div>
+            <div class="req-actions">
+              <button class="btn-approve" onclick="handleRosieRequest('${escapeHtml(req.id)}', true)">✓ Approve (+1 ⭐)</button>
+              <button class="btn-dismiss" onclick="handleRosieRequest('${escapeHtml(req.id)}', false)">Dismiss</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function handleRosieRequest(reqId, approve) {
+      const req = pendingRequests.find(r => r.id === reqId);
+      pendingRequests = pendingRequests.filter(r => r.id !== reqId);
+      renderParentRequests();
+
+      if (state.rosiePin && activeDbBase) {
+        try {
+          await fetch(activeDbBase + getKidPath(state.rosiePin, '/requests'), {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(pendingRequests)
+          });
+        } catch (e) {}
+      }
+
+      if (approve && req) {
+        addStars('rosie', 1, req.reason + ' (requested)', 'Approved');
+      } else {
+        showToast('Request dismissed');
+      }
+    }
+
+    function applyKidData(raw) {
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const status = (raw && raw.status) ? raw.status : { stars: 0, goal: 20, reward: 'Treat / Craft Prize' };
+      const reqs = (raw && Array.isArray(raw.requests)) ? raw.requests : [];
+      const daily = (raw && raw.daily && raw.daily.date === todayIso)
+        ? raw.daily
+        : { date: todayIso, count: 0 };
+      kidData = { status, requests: reqs, daily };
+      renderRosieUI();
+    }
+
+    async function pullKidDataForRosie() {
+      if (!activePasscode || !activeDbBase || activeRole !== 'rosie') return;
+      try {
+        const res = await fetch(activeDbBase + getKidPath(activePasscode), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        applyKidData(data);
+      } catch (e) {}
+    }
+
+    function renderRosieUI() {
+      const s = kidData.status;
+      const pct = Math.min(100, Math.round((s.stars / Math.max(1, s.goal)) * 100));
+      document.getElementById('kidRosieStars').textContent = s.stars;
+      document.getElementById('kidRosieProgressText').textContent = `${s.stars} / ${s.goal} stars`;
+      document.getElementById('kidRosieRewardName').textContent = `🎁 ${s.reward}`;
+      document.getElementById('kidRosieBar').style.width = pct + '%';
+      document.getElementById('kidRosieReady').style.display = s.stars >= s.goal ? 'block' : 'none';
+
+      const left = Math.max(0, DAILY_REQUEST_CAP - (kidData.daily.count || 0));
+      document.getElementById('rosieCapPill').textContent = left > 0
+        ? `${left} of ${DAILY_REQUEST_CAP} requests left today`
+        : `All ${DAILY_REQUEST_CAP} requests used today — try again tomorrow!`;
+      document.getElementById('rosieSendBtn').disabled = left <= 0;
+
+      const listEl = document.getElementById('kidPendingList');
+      if (!kidData.requests.length) {
+        listEl.innerHTML = '<div class="empty-state">No waiting requests right now.</div>';
+      } else {
+        listEl.innerHTML = kidData.requests.map(r => `
+          <div class="log-item">
+            <div class="log-left">
+              <span class="log-delta pos">⏳</span>
+              <div>
+                <div class="log-text">${escapeHtml(r.reason)}</div>
+                <div class="log-time">Waiting for Mum &amp; Dad</div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderKidLogs();
+      renderKidSchedule();
+    }
+
+    function renderKidLogs() {
+      const container = document.getElementById('kidLogList');
+      const logs = Array.isArray(kidData.status.logs) ? kidData.status.logs : [];
+      if (!logs.length) {
+        container.innerHTML = '<div class="empty-state">No stars logged yet.</div>';
+        return;
+      }
+      container.innerHTML = logs.slice(0, 20).map(item => {
+        const isPos = item.delta >= 0;
+        const badgeText = item.delta > 0 ? `+${item.delta} ⭐` : item.delta < 0 ? `${item.delta} ⭐` : '↺';
+        const timeStr = new Date(item.ts).toLocaleString('en-GB', {
+          weekday: 'short', hour: '2-digit', minute: '2-digit'
+        });
+        return `
+          <div class="log-item">
+            <div class="log-left">
+              <span class="log-delta ${isPos ? 'pos' : 'neg'}">${badgeText}</span>
+              <div>
+                <div class="log-text">${escapeHtml(item.reason)}</div>
+                <div class="log-time">${timeStr}${item.by ? ' • by ' + escapeHtml(item.by) : ''}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setKidFilter(cat) {
+      kidFilter = cat;
+      document.querySelectorAll('#kidFilterPills .pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderKidSchedule();
+    }
+
+    function renderKidSchedule() {
+      const container = document.getElementById('kidScheduleList');
+      const events = Array.isArray(kidData.status.events) ? kidData.status.events : [];
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const tom = new Date();
+      tom.setDate(tom.getDate() + 1);
+      const tomorrowIso = tom.toISOString().slice(0, 10);
+
+      const visible = events
+        .filter(ev => (ev.date || '') >= todayIso)
+        .filter(ev => kidFilter === 'all' || ev.cat === kidFilter)
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+      if (!visible.length) {
+        container.innerHTML = '<div class="empty-state">No upcoming events in this category.</div>';
+        return;
+      }
+
+      const groups = {};
+      for (const ev of visible) {
+        const key = ev.date || 'Undated';
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(ev);
+      }
+
+      let htmlOut = '';
+      for (const dateKey of Object.keys(groups)) {
+        const isToday = dateKey === todayIso;
+        const isTomorrow = dateKey === tomorrowIso;
+        const headClass = isToday ? 'today' : isTomorrow ? 'tomorrow' : '';
+        const badge = isToday
+          ? '<span class="date-badge today">TODAY</span>'
+          : isTomorrow
+            ? '<span class="date-badge tomorrow">TOMORROW</span>'
+            : '';
+
+        htmlOut += `<div class="date-group">`;
+        htmlOut += `<div class="date-heading ${headClass}">${escapeHtml(formatDateNice(dateKey))} ${badge}</div>`;
+
+        for (const ev of groups[dateKey]) {
+          const catClass = 'cat-' + (ev.cat || 'kids');
+          const catLabel = CAT_LABELS[ev.cat] || 'Event';
+          htmlOut += `
+            <div class="event-card ${catClass}">
+              <div class="event-info">
+                <div class="event-title">${escapeHtml(ev.title)}</div>
+                <div class="event-meta">
+                  <span class="cat-tag">${escapeHtml(catLabel)}</span>
+                  ${ev.time ? `<span>🕒 ${escapeHtml(ev.time)}</span>` : ''}
+                  ${ev.notes ? `<span>${escapeHtml(ev.notes)}</span>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        htmlOut += '</div>';
+      }
+      container.innerHTML = htmlOut;
+    }
+
+    function selectRosieChip(btn, text) {
+      document.querySelectorAll('#rosieChips .rosie-chip').forEach(c => c.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('rosieCustomReason').value = text;
+    }
+
+    async function submitRosieRequest() {
+      const todayIso = new Date().toISOString().slice(0, 10);
+      if (kidData.daily.date !== todayIso) {
+        kidData.daily = { date: todayIso, count: 0 };
+      }
+      if (kidData.daily.count >= DAILY_REQUEST_CAP) {
+        showToast('You used all 3 requests today!');
+        return;
+      }
+      const input = document.getElementById('rosieCustomReason');
+      const reason = input.value.trim();
+      if (!reason) {
+        showToast('Tap a button or type what you did!');
+        return;
+      }
+
+      const btn = document.getElementById('rosieSendBtn');
+      btn.disabled = true;
+
+      kidData.requests.unshift({
+        id: 'req-' + Date.now(),
+        reason,
+        ts: Date.now()
+      });
+      kidData.daily.count += 1;
+
+      try {
+        await fetch(activeDbBase + getKidPath(activePasscode, '/requests'), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(kidData.requests)
+        });
+        await fetch(activeDbBase + getKidPath(activePasscode, '/daily'), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(kidData.daily)
+        });
+        input.value = '';
+        document.querySelectorAll('#rosieChips .rosie-chip').forEach(c => c.classList.remove('selected'));
+        renderRosieUI();
+        showToast('Sent to Mum & Dad! ⭐');
+      } catch (e) {
+        showToast('Could not send — check Wi-Fi');
+        btn.disabled = false;
+      }
+    }
+
+    // Auto-unlock if passcode already saved on this device
     (async function boot() {
       if (activePasscode) {
         const check = await verifyPasscode(activePasscode);
         if (check.ok) {
-          unlockUI(check.data);
+          activeRole = check.role;
+          if (check.role === 'rosie') {
+            unlockRosieUI(check.data);
+          } else {
+            unlockUI(check.data);
+          }
           return;
         }
         localStorage.removeItem(PASSCODE_KEY);
+        localStorage.removeItem(ROLE_KEY);
         activePasscode = '';
       }
     })();
