@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rosie &amp; Zander's Behaviour Chart</title>
+  <style>
+    /* 100% Self-Contained Light-Mode Styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-page: #f4f6fb;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --rose-50: #fff1f2;
+      --rose-100: #ffe4e6;
+      --rose-200: #fecdd3;
+      --rose-500: #f43f5e;
+      --rose-600: #e11d48;
+      --rose-700: #be123c;
+      --sky-50: #f0f9ff;
+      --sky-100: #e0f2fe;
+      --sky-200: #bae6fd;
+      --sky-500: #0ea5e9;
+      --sky-600: #0284c7;
+      --sky-700: #0369a1;
+      --emerald-50: #ecfdf5;
+      --emerald-100: #d1fae5;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --indigo-500: #4f46e5;
+      --indigo-700: #4338ca;
+      --amber-50: #fffbeb;
+      --amber-100: #fef3c7;
+      --amber-200: #fde68a;
+      --amber-800: #92400e;
+      --purple-50: #faf5ff;
+      --purple-100: #f3e8ff;
+      --purple-200: #e9d5ff;
+      --purple-800: #6b21a8;
+      --teal-50: #f0fdfa;
+      --teal-100: #ccfbf1;
+      --teal-200: #99f6e4;
+      --teal-800: #115e59;
+      --blue-50: #eff6ff;
+      --blue-200: #bfdbfe;
+      --blue-600: #2563eb;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 35px rgba(15, 23, 42, 0.22);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.4;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Lock Screen */
+    .lock-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(160deg, #eef2ff 0%, #f4f6fb 50%, #fff1f2 100%);
+    }
+
+    .lock-card {
+      background: #fff;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-light);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lock-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--rose-500), var(--sky-500));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lock-card h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .lock-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-light);
+      font-size: 16px;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .lock-input:focus {
+      outline: none;
+      border-color: var(--indigo-500);
+    }
+
+    .lock-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      background: var(--indigo-500);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+
+    .lock-btn:disabled {
+      opacity: 0.65;
+    }
+
+    .lock-error {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--rose-600);
+      min-height: 18px;
+    }
+
+    .app-shell {
+      display: none;
+    }
+
+    .app-shell.unlocked {
+      display: block;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--rose-500), var(--sky-500));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border-light);
+      background: #f8fafc;
+      color: var(--text-main);
+    }
+
+    .sync-pill.live {
+      background: var(--emerald-50);
+      border-color: var(--emerald-100);
+      color: var(--emerald-700);
+    }
+
+    .sync-pill.syncing {
+      background: var(--amber-50);
+      border-color: var(--amber-200);
+      color: var(--amber-800);
+    }
+
+    .sync-pill.offline {
+      background: var(--rose-50);
+      border-color: var(--rose-200);
+      color: var(--rose-700);
+    }
+
+    .icon-btn {
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      transition: background 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: #e2e8f0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Kids Grid */
+    .kids-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .kids-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kid-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 2px solid var(--border-light);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .kid-card.rosie { border-color: var(--rose-200); }
+    .kid-card.zander { border-color: var(--sky-200); }
+
+    .kid-header {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kid-card.rosie .kid-header {
+      background: linear-gradient(135deg, var(--rose-50), var(--rose-100));
+      border-bottom: 1px solid var(--rose-200);
+    }
+
+    .kid-card.zander .kid-header {
+      background: linear-gradient(135deg, var(--sky-50), var(--sky-100));
+      border-bottom: 1px solid var(--sky-200);
+    }
+
+    .kid-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kid-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kid-name {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .kid-card.rosie .kid-name { color: var(--rose-700); }
+    .kid-card.zander .kid-name { color: var(--sky-700); }
+
+    .kid-goal-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .star-counter {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      padding: 8px 14px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .star-num {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .kid-card.rosie .star-num { color: var(--rose-600); }
+    .kid-card.zander .star-num { color: var(--sky-600); }
+
+    .star-emoji { font-size: 22px; }
+
+    .kid-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .kid-card.rosie .progress-fill {
+      background: linear-gradient(90deg, var(--rose-500), #fb7185);
+    }
+
+    .kid-card.zander .progress-fill {
+      background: linear-gradient(90deg, var(--sky-500), #38bdf8);
+    }
+
+    .reward-ready {
+      background: var(--amber-100);
+      color: var(--amber-800);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      border: 1px solid var(--amber-200);
+    }
+
+    .main-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-big {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s;
+    }
+
+    .btn-big:active { transform: scale(0.97); }
+
+    .btn-add {
+      background: var(--emerald-600);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.28);
+    }
+
+    .btn-sub {
+      background: #fff;
+      color: var(--rose-600);
+      border: 1.5px solid var(--rose-200);
+    }
+
+    .quick-reasons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid var(--border-light);
+    }
+
+    .chip-btn:active { transform: scale(0.96); }
+
+    .chip-btn.neg {
+      background: #fff5f5;
+      color: var(--rose-700);
+      border-color: var(--rose-100);
+    }
+
+    .kid-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-light);
+      gap: 8px;
+    }
+
+    .text-link-btn {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .text-link-btn:hover {
+      background: #f1f5f9;
+      color: var(--text-main);
+    }
+
+    /* Bottom Two-Column Panels */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #fafbfd;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary-sm {
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--indigo-500);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 14px 0;
+    }
+
+    .pill-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .pill-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .panel-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .date-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .date-group.is-past { opacity: 0.55; }
+
+    .date-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      padding-left: 2px;
+    }
+
+    .date-heading.today { color: #4f46e5; }
+    .date-heading.tomorrow { color: #0369a1; }
+
+    .date-badge {
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .date-badge.today { background: #4f46e5; color: #ffffff; }
+    .date-badge.tomorrow { background: #e0f2fe; color: #0369a1; }
+
+    .event-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      background: #f8fafc;
+    }
+
+    .event-card.cat-arbor { background: var(--amber-50); border-color: var(--amber-200); }
+    .event-card.cat-school { background: var(--purple-50); border-color: var(--purple-200); }
+    .event-card.cat-kids { background: var(--teal-50); border-color: var(--teal-200); }
+    .event-card.cat-rovers-home { background: var(--blue-50); border-color: var(--blue-200); }
+    .event-card.cat-rovers-away { background: #f8fafc; border-color: #cbd5e1; }
+
+    .event-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .event-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .event-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .cat-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.07);
+      color: var(--text-main);
+    }
+
+    .del-btn {
+      color: #94a3b8;
+      font-size: 16px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .del-btn:hover {
+      background: rgba(225, 29, 72, 0.1);
+      color: var(--rose-600);
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 480px;
+      overflow-y: auto;
+    }
+
+    .log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+    }
+
+    .log-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .log-delta {
+      font-size: 13px;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .log-delta.pos { background: var(--emerald-100); color: var(--emerald-700); }
+    .log-delta.neg { background: var(--rose-100); color: var(--rose-700); }
+
+    .log-text { font-size: 13px; font-weight: 700; color: var(--text-main); }
+    .log-time { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .toggle-past-btn {
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--indigo-500);
+      padding: 4px 8px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+
+    .modal-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+
+    .field input, .field select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-light);
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--indigo-500);
+    }
+
+    .modal-actions {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: #f8fafc;
+    }
+
+    .btn-secondary {
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: var(--indigo-500);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.25s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- Passcode Lock Screen -->
+  <section id="lockScreen" class="lock-screen">
+    <form class="lock-card" onsubmit="submitPasscode(event)">
+      <div class="lock-icon">🔒</div>
+      <h1>Family Chart Locked</h1>
+      <p>Enter your family passcode to unlock Rosie &amp; Zander's chart and diary.</p>
+      <input
+        id="passcodeInput"
+        class="lock-input"
+        type="password"
+        autocomplete="current-password"
+        placeholder="Enter passcode"
+        required
+      />
+      <button id="unlockBtn" type="submit" class="lock-btn">Unlock Chart</button>
+      <div id="lockError" class="lock-error"></div>
+    </form>
+  </section>
+
+  <!-- Main App Shell (hidden until passcode verified by Firebase) -->
+  <div id="appShell" class="app-shell">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-icon">⭐</div>
+          <div>
+            <h1 class="brand-title">Rosie &amp; Zander</h1>
+            <div class="brand-sub" id="todayLabel">Family Behaviour Chart &amp; Diary</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="syncPill" class="sync-pill syncing" onclick="manualSync()" title="Tap to refresh sync">
+            <span id="syncDot">🟡</span>
+            <span id="syncText">Connecting…</span>
+          </button>
+          <button class="icon-btn" onclick="openSettingsModal()">⚙️ Goals</button>
+          <button class="icon-btn" onclick="lockApp()" title="Lock app">🔒 Lock</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Side-by-side child cards -->
+      <section class="kids-grid">
+        <!-- Rosie -->
+        <article class="kid-card rosie">
+          <div class="kid-header">
+            <div class="kid-id">
+              <div class="kid-avatar">👧</div>
+              <div>
+                <h2 class="kid-name">Rosie</h2>
+                <div class="kid-goal-label" id="rosieGoalLabel">Reward target: 20 stars</div>
+              </div>
+            </div>
+            <div class="star-counter">
+              <span class="star-num" id="rosieStars">0</span>
+              <span class="star-emoji">⭐</span>
+            </div>
+          </div>
+          <div class="kid-body">
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span id="rosieProgressText">0 / 20 stars</span>
+                <span id="rosieRewardName">🎁 Reward</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="rosieBar" style="width: 0%"></div>
+              </div>
+              <div class="reward-ready" id="rosieReady" style="display:none;">🎉 Reward unlocked! Time to celebrate!</div>
+            </div>
+
+            <div class="main-controls">
+              <button class="btn-big btn-add" onclick="addStars('rosie', 1, 'Great behaviour')">+1 Star ⭐</button>
+              <button class="btn-big btn-sub" onclick="addStars('rosie', -1, 'Warning / lost star')">-1 Star</button>
+            </div>
+
+            <div class="quick-reasons">
+              <button class="chip-btn pos" onclick="addStars('rosie', 1, 'Good listening')">👂 Listening</button>
+              <button class="chip-btn pos" onclick="addStars('rosie', 1, 'Tidy room / helping')">🧹 Helping</button>
+              <button class="chip-btn pos" onclick="addStars('rosie', 1, 'Reading / homework')">📚 Reading</button>
+              <button class="chip-btn pos" onclick="addStars('rosie', 1, 'Kind to Zander')">💛 Kindness</button>
+              <button class="chip-btn pos" onclick="addStars('rosie', 2, 'Superstar effort!')">🌟 +2 Bonus</button>
+              <button class="chip-btn neg" onclick="openCustomStarModal('rosie')">✏️ Custom note</button>
+            </div>
+
+            <div class="kid-footer">
+              <button class="text-link-btn" onclick="redeemReward('rosie')">🎁 Cash in reward</button>
+              <button class="text-link-btn" onclick="resetKid('rosie')">↺ Reset to 0</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Zander -->
+        <article class="kid-card zander">
+          <div class="kid-header">
+            <div class="kid-id">
+              <div class="kid-avatar">🦖</div>
+              <div>
+                <h2 class="kid-name">Zander</h2>
+                <div class="kid-goal-label" id="zanderGoalLabel">Reward target: 20 stars</div>
+              </div>
+            </div>
+            <div class="star-counter">
+              <span class="star-num" id="zanderStars">0</span>
+              <span class="star-emoji">⭐</span>
+            </div>
+          </div>
+          <div class="kid-body">
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span id="zanderProgressText">0 / 20 stars</span>
+                <span id="zanderRewardName">🎁 Reward</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="zanderBar" style="width: 0%"></div>
+              </div>
+              <div class="reward-ready" id="zanderReady" style="display:none;">🎉 Reward unlocked! Time to celebrate!</div>
+            </div>
+
+            <div class="main-controls">
+              <button class="btn-big btn-add" onclick="addStars('zander', 1, 'Great behaviour')">+1 Star ⭐</button>
+              <button class="btn-big btn-sub" onclick="addStars('zander', -1, 'Warning / lost star')">-1 Star</button>
+            </div>
+
+            <div class="quick-reasons">
+              <button class="chip-btn pos" onclick="addStars('zander', 1, 'Good listening')">👂 Listening</button>
+              <button class="chip-btn pos" onclick="addStars('zander', 1, 'Tidying toys')">🧹 Tidying</button>
+              <button class="chip-btn pos" onclick="addStars('zander', 1, 'Ready on time')">👟 Ready</button>
+              <button class="chip-btn pos" onclick="addStars('zander', 1, 'Kind to Rosie')">💙 Kindness</button>
+              <button class="chip-btn pos" onclick="addStars('zander', 2, 'Superstar effort!')">🌟 +2 Bonus</button>
+              <button class="chip-btn neg" onclick="openCustomStarModal('zander')">✏️ Custom note</button>
+            </div>
+
+            <div class="kid-footer">
+              <button class="text-link-btn" onclick="redeemReward('zander')">🎁 Cash in reward</button>
+              <button class="text-link-btn" onclick="resetKid('zander')">↺ Reset to 0</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Bottom Grid: What's On Schedule & Star Diary -->
+      <section class="bottom-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">📅 What's On</h3>
+            <button class="btn-primary-sm" onclick="openEventModal()">+ Add Event</button>
+          </div>
+          <div class="filter-pills" id="filterPills">
+            <button class="pill-btn active" data-cat="all" onclick="setFilter('all')">All</button>
+            <button class="pill-btn" data-cat="arbor" onclick="setFilter('arbor')">Arbor</button>
+            <button class="pill-btn" data-cat="school" onclick="setFilter('school')">St Paul's</button>
+            <button class="pill-btn" data-cat="kids" onclick="setFilter('kids')">Kids &amp; Family</button>
+            <button class="pill-btn" data-cat="rovers-home" onclick="setFilter('rovers-home')">Rovers Home</button>
+            <button class="pill-btn" data-cat="rovers-away" onclick="setFilter('rovers-away')">Rovers Away</button>
+          </div>
+          <div class="panel-body" id="scheduleList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">📝 Recent Stars &amp; Notes</h3>
+            <button class="text-link-btn" onclick="clearOldLogs()">Clear log</button>
+          </div>
+          <div class="panel-body">
+            <div class="log-list" id="logList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Custom Star Modal -->
+  <div class="modal-backdrop" id="customStarModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="customStarTitle">Add Note</h3>
+        <button class="del-btn" onclick="closeModal('customStarModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="customKid" />
+        <div class="field">
+          <label>Stars</label>
+          <select id="customDelta">
+            <option value="1">+1 Star ⭐</option>
+            <option value="2">+2 Stars 🌟</option>
+            <option value="3">+3 Stars 🏆</option>
+            <option value="-1">-1 Star</option>
+            <option value="-2">-2 Stars</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Reason / Note</label>
+          <input type="text" id="customReason" placeholder="e.g. Helped set the table" />
+        </div>
+        <div class="field">
+          <label>Logged by</label>
+          <select id="customBy">
+            <option value="Dad">Dad</option>
+            <option value="Mum">Mum</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('customStarModal')">Cancel</button>
+        <button class="btn-primary" onclick="saveCustomStar()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Event Modal -->
+  <div class="modal-backdrop" id="eventModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Add to What's On</h3>
+        <button class="del-btn" onclick="closeModal('eventModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Event Title</label>
+          <input type="text" id="evTitle" placeholder="e.g. PE Kit / Blackburn Rovers vs..." />
+        </div>
+        <div class="field">
+          <label>Date</label>
+          <input type="date" id="evDate" />
+        </div>
+        <div class="field">
+          <label>Time (optional)</label>
+          <input type="text" id="evTime" placeholder="e.g. 15:00 or All Day" />
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <select id="evCat">
+            <option value="arbor">Arbor</option>
+            <option value="school">St Paul's School</option>
+            <option value="kids">Kids &amp; Family</option>
+            <option value="rovers-home">Rovers Home (Ewood Park)</option>
+            <option value="rovers-away">Rovers Away</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Notes (optional)</label>
+          <input type="text" id="evNotes" placeholder="e.g. Bring trainers / season tickets" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('eventModal')">Cancel</button>
+        <button class="btn-primary" onclick="saveEvent()">Add Event</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Goals / Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Reward Goals</h3>
+        <button class="del-btn" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Rosie's Star Target</label>
+          <input type="number" id="setRosieGoal" min="1" max="200" />
+        </div>
+        <div class="field">
+          <label>Rosie's Reward</label>
+          <input type="text" id="setRosieReward" placeholder="e.g. Craft kit / treat" />
+        </div>
+        <div class="field">
+          <label>Zander's Star Target</label>
+          <input type="number" id="setZanderGoal" min="1" max="200" />
+        </div>
+        <div class="field">
+          <label>Zander's Reward</label>
+          <input type="text" id="setZanderReward" placeholder="e.g. Dinosaur toy / treat" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('settingsModal')">Cancel</button>
+        <button class="btn-primary" onclick="saveSettings()">Save Goals</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================
+    // Firebase Realtime Database (Vault-Locked by Passcode)
+    // =========================================================
+    const DB_CANDIDATES = [
+      'https://kids-reward-41955-default-rtdb.europe-west1.firebasedatabase.app',
+      'https://kids-reward-41955-default-rtdb.firebaseio.com'
+    ];
+    const STORAGE_KEY = 'rosie_zander_chart_v2';
+    const PASSCODE_KEY = 'rosie_zander_vault_code';
+    const DB_BASE_KEY = 'rosie_zander_db_base';
+
+    let activeDbBase = localStorage.getItem(DB_BASE_KEY) || null;
+    let activePasscode = localStorage.getItem(PASSCODE_KEY) || '';
+    let sseSource = null;
+    let pollTimer = null;
+    let isSaving = false;
+    let activeFilter = 'all';
+    let showPastEvents = false;
+
+    const STARTER_EVENTS = [
+      // Arbor Wraparound Bookings (from Google Calendar)
+      { id: 'arb-1207-am', title: 'Breakfast Club – Rosie & Zander', date: '2026-12-07', time: '07:30–08:45', cat: 'arbor', notes: 'Go Beyond wraparound (£5/child)' },
+      { id: 'arb-1207-pm', title: 'After School Club – Rosie & Zander', date: '2026-12-07', time: '15:15–18:00', cat: 'arbor', notes: 'Go Beyond wraparound' },
+      { id: 'arb-1208-am', title: 'Breakfast Club – Rosie & Zander', date: '2026-12-08', time: '07:30–08:45', cat: 'arbor', notes: 'Go Beyond wraparound (£5/child)' },
+      { id: 'arb-1208-pm', title: 'After School Club – Rosie & Zander', date: '2026-12-08', time: '15:15–18:00', cat: 'arbor', notes: 'Go Beyond wraparound' },
+      { id: 'arb-1209-pm', title: 'After School Club – Rosie & Zander', date: '2026-12-09', time: '15:15–18:00', cat: 'arbor', notes: 'Go Beyond wraparound' },
+      { id: 'arb-1210-pm', title: 'After School Club – Rosie & Zander', date: '2026-12-10', time: '15:15–18:00', cat: 'arbor', notes: 'Go Beyond wraparound' },
+      { id: 'arb-1211-pm', title: 'After School Club – Rosie & Zander', date: '2026-12-11', time: '15:15–18:00', cat: 'arbor', notes: 'Go Beyond wraparound' },
+
+      // St Paul's School Dates (from Google Calendar)
+      { id: 'sch-1206', title: "Christmas Fair – EYFS Performing in Church", date: '2026-12-06', time: 'All Day', cat: 'school', notes: "St Paul's Church, Hoddlesden" },
+      { id: 'sch-1215-am', title: "Carol Concert – Rosie (afternoon)", date: '2026-12-15', time: '13:30', cat: 'school', notes: "St Paul's" },
+      { id: 'sch-1215-pm', title: "KS2 Carol Concert – St Paul's (evening)", date: '2026-12-15', time: '18:00', cat: 'school', notes: "Second performance" },
+      { id: 'sch-1216', title: "Christmas Dinner & Christmas Jumper Day", date: '2026-12-16', time: 'All Day', cat: 'school', notes: "St Paul's" },
+      { id: 'sch-1217', title: "Christmas Party Day", date: '2026-12-17', time: 'All Day', cat: 'school', notes: "St Paul's" },
+      { id: 'sch-1218', title: "Behaviour Treat Day – Christmas Carnival", date: '2026-12-18', time: 'All Day', cat: 'school', notes: "St Paul's" },
+      { id: 'sch-1221', title: "St Paul's Christmas Holiday Starts", date: '2026-12-21', time: '21 Dec – 1 Jan', cat: 'school', notes: 'School closed for Christmas' },
+      { id: 'sch-0104', title: "St Paul's INSET Day", date: '2027-01-04', time: 'All Day', cat: 'school', notes: 'Staff training — back Tue 5 Jan' },
+      { id: 'sch-0215', title: "St Paul's Half Term Holiday", date: '2027-02-15', time: '15 – 19 Feb', cat: 'school', notes: 'School closed' },
+      { id: 'sch-0316', title: "St Paul's Governor Meeting", date: '2027-03-16', time: '17:35', cat: 'school', notes: 'Teams meeting' },
+      { id: 'sch-0326', title: "St Paul's Easter Holiday Starts", date: '2027-03-26', time: '26 Mar – 9 Apr', cat: 'school', notes: 'INSET Mon 12 Apr, back Tue 13 Apr' },
+      { id: 'sch-0412', title: "St Paul's INSET Day", date: '2027-04-12', time: 'All Day', cat: 'school', notes: 'Staff training — back Tue 13 Apr' },
+      { id: 'sch-0531', title: "St Paul's Half Term (Whitsun)", date: '2027-05-31', time: '31 May – 4 Jun', cat: 'school', notes: 'School closed' },
+      { id: 'sch-0607', title: "St Paul's INSET Day", date: '2027-06-07', time: 'All Day', cat: 'school', notes: 'Staff training' },
+      { id: 'sch-0719', title: "St Paul's INSET Days", date: '2027-07-19', time: '19 – 21 Jul', cat: 'school', notes: "Kids' last day of term Fri 16 Jul" },
+      { id: 'sch-0722', title: "St Paul's Summer Holiday Starts", date: '2027-07-22', time: 'All Day', cat: 'school', notes: 'First day of summer holidays' },
+
+      // Kids & Family
+      { id: 'kid-1208', title: 'Zander Squirrels', date: '2026-12-08', time: '17:00', cat: 'kids', notes: 'Weekly Tuesdays' },
+      { id: 'kid-1211', title: 'Zander Football', date: '2026-12-11', time: '18:00–18:45', cat: 'kids', notes: 'Sudell Road' },
+      { id: 'kid-1215', title: 'Zander Squirrels', date: '2026-12-15', time: '17:00', cat: 'kids', notes: '' },
+      { id: 'kid-1219', title: 'Lapland Family Trip! ❄️🎅', date: '2026-12-19', time: 'Departure', cat: 'kids', notes: 'Thermals, mittens & passports' },
+      { id: 'kid-0109', title: "Millie's Party (Kids)", date: '2027-01-09', time: '18:00', cat: 'kids', notes: '' },
+      { id: 'kid-0123', title: 'Family Silent Disco', date: '2027-01-23', time: '13:00–15:00', cat: 'kids', notes: '' },
+      { id: 'kid-0227', title: 'Rosie Dance School Show', date: '2027-02-27', time: 'All Day', cat: 'kids', notes: '' },
+      { id: 'kid-0519', title: 'Kids Dentist', date: '2027-05-19', time: '17:00', cat: 'kids', notes: '' },
+
+      // Blackburn Rovers 2026/27 Remaining Championship Fixtures
+      { id: 'rov-20', title: 'Rovers vs Norwich City', date: '2026-12-08', time: '19:45', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-21', title: 'Rovers vs Derby County', date: '2026-12-12', time: '15:00', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-22', title: 'Southampton vs Rovers', date: '2026-12-19', time: '15:00', cat: 'rovers-away', notes: "St Mary's Stadium" },
+      { id: 'rov-23', title: 'Rovers vs Birmingham City', date: '2026-12-26', time: '15:00', cat: 'rovers-home', notes: 'Ewood Park • Boxing Day' },
+      { id: 'rov-24', title: 'Wrexham vs Rovers', date: '2026-12-29', time: '18:00', cat: 'rovers-away', notes: 'Racecourse Ground' },
+      { id: 'rov-25', title: 'Derby County vs Rovers', date: '2027-01-01', time: '15:00', cat: 'rovers-away', notes: 'Pride Park' },
+      { id: 'rov-26', title: 'Rovers vs West Brom', date: '2027-01-16', time: '15:00', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-27', title: 'Rovers vs Swansea City', date: '2027-01-23', time: '15:00', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-28', title: 'Stoke City vs Rovers', date: '2027-01-26', time: '19:45', cat: 'rovers-away', notes: 'bet365 Stadium' },
+      { id: 'rov-29', title: 'West Ham vs Rovers', date: '2027-01-30', time: '15:00', cat: 'rovers-away', notes: 'London Stadium' },
+      { id: 'rov-30', title: 'Rovers vs Burnley', date: '2027-02-07', time: '12:00', cat: 'rovers-home', notes: 'Ewood Park • East Lancs Derby!' },
+      { id: 'rov-31', title: 'Millwall vs Rovers', date: '2027-02-13', time: '12:30', cat: 'rovers-away', notes: 'The Den' },
+      { id: 'rov-32', title: 'Rovers vs Bristol City', date: '2027-02-16', time: '20:00', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-33', title: 'Rovers vs Portsmouth', date: '2027-02-20', time: '15:00', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-34', title: 'Cardiff City vs Rovers', date: '2027-02-27', time: '15:00', cat: 'rovers-away', notes: 'Cardiff City Stadium' },
+      { id: 'rov-35', title: 'Middlesbrough vs Rovers', date: '2027-03-02', time: '19:45', cat: 'rovers-away', notes: 'Riverside Stadium' },
+      { id: 'rov-36', title: 'Rovers vs Wolves', date: '2027-03-06', time: '15:00', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-37', title: 'Charlton Athletic vs Rovers', date: '2027-03-13', time: '15:00', cat: 'rovers-away', notes: 'The Valley' },
+      { id: 'rov-38', title: 'Rovers vs Bolton Wanderers', date: '2027-03-17', time: '19:45', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-39', title: 'Birmingham City vs Rovers', date: '2027-03-20', time: '15:00', cat: 'rovers-away', notes: "St Andrew's" },
+      { id: 'rov-40', title: 'Rovers vs Southampton', date: '2027-04-03', time: '15:00', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-41', title: 'Sheffield United vs Rovers', date: '2027-04-07', time: '19:45', cat: 'rovers-away', notes: 'Bramall Lane' },
+      { id: 'rov-42', title: 'Rovers vs Preston North End', date: '2027-04-10', time: '15:00', cat: 'rovers-home', notes: 'Ewood Park • Lancashire Derby' },
+      { id: 'rov-43', title: 'QPR vs Rovers', date: '2027-04-17', time: '15:00', cat: 'rovers-away', notes: 'Loftus Road' },
+      { id: 'rov-44', title: 'Rovers vs Lincoln City', date: '2027-04-21', time: '19:45', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-45', title: 'Norwich City vs Rovers', date: '2027-04-24', time: '15:00', cat: 'rovers-away', notes: 'Carrow Road' },
+      { id: 'rov-46', title: 'Rovers vs Watford', date: '2027-05-01', time: '12:30', cat: 'rovers-home', notes: 'Ewood Park • Final Day' }
+    ];
+
+    const DEFAULT_STATE = {
+      updatedAt: 0,
+      kids: {
+        rosie: { stars: 0, goal: 20, reward: 'Treat / Craft Prize' },
+        zander: { stars: 0, goal: 20, reward: 'Treat / Dino Prize' }
+      },
+      logs: [],
+      events: STARTER_EVENTS
+    };
+
+    let state = loadLocalState();
+
+    function getVaultPath(code) {
+      return `/vault/${encodeURIComponent(code)}.json`;
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return mergeWithDefaults(JSON.parse(raw));
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function mergeWithDefaults(data) {
+      if (!data || typeof data !== 'object') return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      return {
+        updatedAt: Number(data.updatedAt) || 0,
+        kids: {
+          rosie: {
+            stars: Number(data.kids?.rosie?.stars) || 0,
+            goal: Number(data.kids?.rosie?.goal) || 20,
+            reward: data.kids?.rosie?.reward || 'Treat / Craft Prize'
+          },
+          zander: {
+            stars: Number(data.kids?.zander?.stars) || 0,
+            goal: Number(data.kids?.zander?.goal) || 20,
+            reward: data.kids?.zander?.reward || 'Treat / Dino Prize'
+          }
+        },
+        logs: Array.isArray(data.logs) ? data.logs : [],
+        events: Array.isArray(data.events) ? data.events : []
+      };
+    }
+
+    function saveLocalState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function setSyncStatus(mode, text) {
+      const pill = document.getElementById('syncPill');
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncText');
+      pill.className = 'sync-pill ' + mode;
+      dot.textContent = mode === 'live' ? '🟢' : mode === 'syncing' ? '🟡' : '🔴';
+      label.textContent = text;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // =========================================================
+    // Passcode Verification & Firebase Vault Sync
+    // =========================================================
+    async function verifyPasscode(code) {
+      if (!code || /[.#$\[\]\/]/.test(code)) {
+        return { ok: false, reason: 'Use letters and numbers only (no spaces or symbols).' };
+      }
+      const order = activeDbBase
+        ? [activeDbBase, ...DB_CANDIDATES.filter(u => u !== activeDbBase)]
+        : DB_CANDIDATES;
+
+      let sawAuthDeny = false;
+      for (const base of order) {
+        try {
+          const res = await fetch(base + getVaultPath(code), { method: 'GET', cache: 'no-store' });
+          if (res.ok) {
+            activeDbBase = base;
+            localStorage.setItem(DB_BASE_KEY, base);
+            const remoteData = await res.json();
+            return { ok: true, data: remoteData };
+          }
+          if (res.status === 401 || res.status === 403) {
+            sawAuthDeny = true;
+          }
+        } catch (e) {}
+      }
+      if (sawAuthDeny) return { ok: false, reason: 'Incorrect passcode (or Firebase rules not updated yet).' };
+      return { ok: false, reason: 'Could not reach Firebase — check your internet connection.' };
+    }
+
+    async function submitPasscode(e) {
+      e.preventDefault();
+      const input = document.getElementById('passcodeInput');
+      const errEl = document.getElementById('lockError');
+      const btn = document.getElementById('unlockBtn');
+      const code = input.value.trim();
+
+      errEl.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Checking…';
+
+      const check = await verifyPasscode(code);
+      btn.disabled = false;
+      btn.textContent = 'Unlock Chart';
+
+      if (!check.ok) {
+        errEl.textContent = check.reason;
+        return;
+      }
+
+      activePasscode = code;
+      localStorage.setItem(PASSCODE_KEY, code);
+      input.value = '';
+      unlockUI(check.data);
+    }
+
+    async function unlockUI(initialRemoteData) {
+      document.getElementById('lockScreen').style.display = 'none';
+      document.getElementById('appShell').classList.add('unlocked');
+
+      if (initialRemoteData === null) {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        await pushStateToCloud();
+      } else if (initialRemoteData) {
+        const remote = mergeWithDefaults(initialRemoteData);
+        if (remote.updatedAt >= state.updatedAt || !state.events.length) {
+          state = remote;
+          saveLocalState();
+        } else {
+          await pushStateToCloud();
+        }
+      }
+
+      renderAll();
+      setSyncStatus('live', 'Live Sync');
+      startLiveStream();
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(pullStateFromCloud, 4000);
+    }
+
+    function lockApp() {
+      if (sseSource) { sseSource.close(); sseSource = null; }
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      activePasscode = '';
+      localStorage.removeItem(PASSCODE_KEY);
+      document.getElementById('appShell').classList.remove('unlocked');
+      document.getElementById('lockScreen').style.display = 'flex';
+      document.getElementById('lockError').textContent = '';
+    }
+
+    async function pushStateToCloud() {
+      if (!activePasscode || !activeDbBase) return;
+      state.updatedAt = Date.now();
+      saveLocalState();
+      renderAll();
+
+      isSaving = true;
+      setSyncStatus('syncing', 'Saving…');
+      try {
+        const res = await fetch(activeDbBase + getVaultPath(activePasscode), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state)
+        });
+        if (res.ok) {
+          setSyncStatus('live', 'Live Sync');
+        } else if (res.status === 401 || res.status === 403) {
+          setSyncStatus('offline', 'Passcode Rejected');
+          lockApp();
+        } else {
+          setSyncStatus('offline', 'Sync Error');
+        }
+      } catch (e) {
+        setSyncStatus('offline', 'Offline');
+      } finally {
+        isSaving = false;
+      }
+    }
+
+    async function pullStateFromCloud() {
+      if (isSaving || !activePasscode || !activeDbBase) return;
+      try {
+        const res = await fetch(activeDbBase + getVaultPath(activePasscode), { cache: 'no-store' });
+        if (!res.ok) {
+          if (res.status === 401 || res.status === 403) lockApp();
+          return;
+        }
+        const remote = await res.json();
+        applyRemoteData(remote);
+        setSyncStatus('live', 'Live Sync');
+      } catch (e) {
+        setSyncStatus('offline', 'Offline');
+      }
+    }
+
+    function applyRemoteData(remote) {
+      if (!remote || typeof remote !== 'object') return;
+      const merged = mergeWithDefaults(remote);
+      if (merged.updatedAt >= state.updatedAt) {
+        state = merged;
+        saveLocalState();
+        renderAll();
+      }
+    }
+
+    function startLiveStream() {
+      if (!activeDbBase || !activePasscode || typeof EventSource === 'undefined') return;
+      if (sseSource) { sseSource.close(); sseSource = null; }
+      try {
+        sseSource = new EventSource(activeDbBase + getVaultPath(activePasscode));
+        sseSource.addEventListener('put', (e) => {
+          try {
+            const payload = JSON.parse(e.data);
+            if (payload && payload.path === '/' && payload.data) {
+              applyRemoteData(payload.data);
+            } else {
+              pullStateFromCloud();
+            }
+            setSyncStatus('live', 'Live Sync');
+          } catch (err) {}
+        });
+        sseSource.addEventListener('patch', () => pullStateFromCloud());
+      } catch (e) {}
+    }
+
+    async function manualSync() {
+      setSyncStatus('syncing', 'Refreshing…');
+      await pullStateFromCloud();
+      showToast('Synced!');
+    }
+
+    // =========================================================
+    // Chart Actions
+    // =========================================================
+    function addStars(kid, delta, reason, by) {
+      const current = state.kids[kid].stars;
+      const next = Math.max(0, current + delta);
+      const actualDelta = next - current;
+      if (actualDelta === 0 && delta < 0) {
+        showToast('Already at 0 stars');
+        return;
+      }
+      state.kids[kid].stars = next;
+      state.logs.unshift({
+        id: 'log-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        kid,
+        delta: actualDelta,
+        reason: reason || (actualDelta > 0 ? 'Star added' : 'Star removed'),
+        by: by || '',
+        ts: Date.now()
+      });
+      if (state.logs.length > 60) state.logs = state.logs.slice(0, 60);
+      pushStateToCloud();
+      const name = kid === 'rosie' ? 'Rosie' : 'Zander';
+      showToast(`${name}: ${actualDelta > 0 ? '+' : ''}${actualDelta} ⭐`);
+    }
+
+    function redeemReward(kid) {
+      const k = state.kids[kid];
+      const name = kid === 'rosie' ? 'Rosie' : 'Zander';
+      if (k.stars < k.goal) {
+        showToast(`${name} needs ${k.goal - k.stars} more star(s)`);
+        return;
+      }
+      if (!confirm(`Cash in ${k.goal} stars for ${name}'s reward (${k.reward})?`)) return;
+      k.stars = Math.max(0, k.stars - k.goal);
+      state.logs.unshift({
+        id: 'log-' + Date.now(),
+        kid,
+        delta: -k.goal,
+        reason: `🎁 Reward claimed: ${k.reward}`,
+        ts: Date.now()
+      });
+      pushStateToCloud();
+      showToast(`🎉 ${name} claimed their reward!`);
+    }
+
+    function resetKid(kid) {
+      const name = kid === 'rosie' ? 'Rosie' : 'Zander';
+      if (!confirm(`Reset ${name}'s stars to 0?`)) return;
+      state.kids[kid].stars = 0;
+      state.logs.unshift({
+        id: 'log-' + Date.now(),
+        kid,
+        delta: 0,
+        reason: 'Stars reset to 0',
+        ts: Date.now()
+      });
+      pushStateToCloud();
+      showToast(`${name} reset to 0`);
+    }
+
+    function deleteLog(id) {
+      state.logs = state.logs.filter(l => l.id !== id);
+      pushStateToCloud();
+    }
+
+    function clearOldLogs() {
+      if (!state.logs.length) return;
+      if (!confirm('Clear all recent star notes? (Star totals stay the same)')) return;
+      state.logs = [];
+      pushStateToCloud();
+    }
+
+    // =========================================================
+    // Modals
+    // =========================================================
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function openCustomStarModal(kid) {
+      document.getElementById('customKid').value = kid;
+      document.getElementById('customStarTitle').textContent =
+        kid === 'rosie' ? "Rosie — Custom Star Note" : "Zander — Custom Star Note";
+      document.getElementById('customDelta').value = '1';
+      document.getElementById('customReason').value = '';
+      openModal('customStarModal');
+    }
+
+    function saveCustomStar() {
+      const kid = document.getElementById('customKid').value;
+      const delta = Number(document.getElementById('customDelta').value);
+      const reason = document.getElementById('customReason').value.trim() || 'Custom update';
+      const by = document.getElementById('customBy').value;
+      closeModal('customStarModal');
+      addStars(kid, delta, reason, by);
+    }
+
+    function openEventModal() {
+      document.getElementById('evTitle').value = '';
+      document.getElementById('evDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('evTime').value = '';
+      document.getElementById('evNotes').value = '';
+      openModal('eventModal');
+    }
+
+    function saveEvent() {
+      const title = document.getElementById('evTitle').value.trim();
+      const date = document.getElementById('evDate').value;
+      const time = document.getElementById('evTime').value.trim();
+      const cat = document.getElementById('evCat').value;
+      const notes = document.getElementById('evNotes').value.trim();
+      if (!title || !date) {
+        showToast('Please enter a title and date');
+        return;
+      }
+      state.events.push({
+        id: 'ev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        title, date, time, cat, notes
+      });
+      closeModal('eventModal');
+      pushStateToCloud();
+      showToast('Event added');
+    }
+
+    function deleteEvent(id) {
+      if (!confirm('Remove this event?')) return;
+      state.events = state.events.filter(e => e.id !== id);
+      pushStateToCloud();
+    }
+
+    function openSettingsModal() {
+      document.getElementById('setRosieGoal').value = state.kids.rosie.goal;
+      document.getElementById('setRosieReward').value = state.kids.rosie.reward;
+      document.getElementById('setZanderGoal').value = state.kids.zander.goal;
+      document.getElementById('setZanderReward').value = state.kids.zander.reward;
+      openModal('settingsModal');
+    }
+
+    function saveSettings() {
+      state.kids.rosie.goal = Math.max(1, Number(document.getElementById('setRosieGoal').value) || 20);
+      state.kids.rosie.reward = document.getElementById('setRosieReward').value.trim() || 'Reward';
+      state.kids.zander.goal = Math.max(1, Number(document.getElementById('setZanderGoal').value) || 20);
+      state.kids.zander.reward = document.getElementById('setZanderReward').value.trim() || 'Reward';
+      closeModal('settingsModal');
+      pushStateToCloud();
+      showToast('Goals updated');
+    }
+
+    function setFilter(cat) {
+      activeFilter = cat;
+      document.querySelectorAll('#filterPills .pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderSchedule();
+    }
+
+    function togglePast() {
+      showPastEvents = !showPastEvents;
+      renderSchedule();
+    }
+
+    // =========================================================
+    // Rendering
+    // =========================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderKid(key) {
+      const k = state.kids[key];
+      const pct = Math.min(100, Math.round((k.stars / Math.max(1, k.goal)) * 100));
+      document.getElementById(key + 'Stars').textContent = k.stars;
+      document.getElementById(key + 'GoalLabel').textContent = `Reward target: ${k.goal} stars`;
+      document.getElementById(key + 'ProgressText').textContent = `${k.stars} / ${k.goal} stars`;
+      document.getElementById(key + 'RewardName').textContent = `🎁 ${k.reward}`;
+      document.getElementById(key + 'Bar').style.width = pct + '%';
+      document.getElementById(key + 'Ready').style.display = k.stars >= k.goal ? 'block' : 'none';
+    }
+
+    function formatDateNice(iso) {
+      const d = new Date(iso + 'T12:00:00');
+      if (isNaN(d)) return iso;
+      return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    }
+
+    const CAT_LABELS = {
+      'arbor': 'Arbor',
+      'school': "St Paul's",
+      'kids': 'Family',
+      'rovers-home': 'Rovers Home',
+      'rovers-away': 'Rovers Away'
+    };
+
+    function renderSchedule() {
+      const container = document.getElementById('scheduleList');
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const tom = new Date();
+      tom.setDate(tom.getDate() + 1);
+      const tomorrowIso = tom.toISOString().slice(0, 10);
+
+      const allCat = state.events
+        .filter(ev => activeFilter === 'all' || ev.cat === activeFilter)
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+      const pastCount = allCat.filter(ev => ev.date < todayIso).length;
+      const visible = showPastEvents ? allCat : allCat.filter(ev => ev.date >= todayIso);
+
+      let html = '';
+      if (pastCount > 0) {
+        html += `<button class="toggle-past-btn" onclick="togglePast()">${showPastEvents ? 'Hide' : 'Show'} ${pastCount} past event${pastCount === 1 ? '' : 's'}</button>`;
+      }
+
+      if (!visible.length) {
+        html += '<div class="empty-state">No upcoming events in this category. Tap <strong>+ Add Event</strong> above.</div>';
+        container.innerHTML = html;
+        return;
+      }
+
+      const groups = {};
+      for (const ev of visible) {
+        const key = ev.date || 'Undated';
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(ev);
+      }
+
+      for (const dateKey of Object.keys(groups)) {
+        const isPast = dateKey < todayIso;
+        const isToday = dateKey === todayIso;
+        const isTomorrow = dateKey === tomorrowIso;
+        const headClass = isToday ? 'today' : isTomorrow ? 'tomorrow' : '';
+        const badge = isToday
+          ? '<span class="date-badge today">TODAY</span>'
+          : isTomorrow
+            ? '<span class="date-badge tomorrow">TOMORROW</span>'
+            : '';
+
+        html += `<div class="date-group ${isPast ? 'is-past' : ''}">`;
+        html += `<div class="date-heading ${headClass}">${escapeHtml(formatDateNice(dateKey))} ${badge}</div>`;
+
+        for (const ev of groups[dateKey]) {
+          const catClass = 'cat-' + (ev.cat || 'kids');
+          const catLabel = CAT_LABELS[ev.cat] || 'Event';
+          html += `
+            <div class="event-card ${catClass}">
+              <div class="event-info">
+                <div class="event-title">${escapeHtml(ev.title)}</div>
+                <div class="event-meta">
+                  <span class="cat-tag">${escapeHtml(catLabel)}</span>
+                  ${ev.time ? `<span>🕒 ${escapeHtml(ev.time)}</span>` : ''}
+                  ${ev.notes ? `<span>${escapeHtml(ev.notes)}</span>` : ''}
+                </div>
+              </div>
+              <button class="del-btn" onclick="deleteEvent('${escapeHtml(ev.id)}')" title="Remove">✕</button>
+            </div>
+          `;
+        }
+        html += '</div>';
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderLogs() {
+      const container = document.getElementById('logList');
+      if (!state.logs.length) {
+        container.innerHTML = '<div class="empty-state">No stars logged yet. Tap +1 Star above to get started!</div>';
+        return;
+      }
+
+      let html = '';
+      for (const item of state.logs.slice(0, 30)) {
+        const isPos = item.delta >= 0;
+        const badgeText = item.delta > 0 ? `+${item.delta} ⭐` : item.delta < 0 ? `${item.delta} ⭐` : '↺';
+        const kidName = item.kid === 'rosie' ? 'Rosie' : 'Zander';
+        const timeStr = new Date(item.ts).toLocaleString('en-GB', {
+          weekday: 'short', hour: '2-digit', minute: '2-digit'
+        });
+        html += `
+          <div class="log-item">
+            <div class="log-left">
+              <span class="log-delta ${isPos ? 'pos' : 'neg'}">${badgeText}</span>
+              <div>
+                <div class="log-text">${kidName} — ${escapeHtml(item.reason)}</div>
+                <div class="log-time">${timeStr}${item.by ? ' • by ' + escapeHtml(item.by) : ''}</div>
+              </div>
+            </div>
+            <button class="del-btn" onclick="deleteLog('${escapeHtml(item.id)}')" title="Delete note">✕</button>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderAll() {
+      renderKid('rosie');
+      renderKid('zander');
+      renderSchedule();
+      renderLogs();
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach(bg => {
+      bg.addEventListener('click', (e) => {
+        if (e.target === bg) bg.classList.remove('open');
+      });
+    });
+
+    document.getElementById('todayLabel').textContent = new Date().toLocaleDateString('en-GB', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    });
+
+    // Auto-unlock if passcode already saved on this phone
+    (async function boot() {
+      if (activePasscode) {
+        const check = await verifyPasscode(activePasscode);
+        if (check.ok) {
+          unlockUI(check.data);
+          return;
+        }
+        localStorage.removeItem(PASSCODE_KEY);
+        activePasscode = '';
+      }
+    })();
+  </script>
+</body>
+</html>
