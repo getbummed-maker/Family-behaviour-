@@ -526,7 +526,7 @@
     /* Bottom Two-Column Panels */
     .bottom-grid {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: 1fr 1.35fr;
       gap: 16px;
       align-items: start;
     }
@@ -997,8 +997,18 @@
         </article>
       </section>
 
-      <!-- Bottom Grid: What's On Schedule & Star Diary -->
+      <!-- Bottom Grid: Recent Stars & Notes first, then What's On Schedule -->
       <section class="bottom-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">📝 Recent Stars &amp; Notes</h3>
+            <button class="text-link-btn" onclick="clearOldLogs()">Clear log</button>
+          </div>
+          <div class="panel-body">
+            <div class="log-list" id="logList"></div>
+          </div>
+        </div>
+
         <div class="panel">
           <div class="panel-header">
             <h3 class="panel-title">📅 What's On</h3>
@@ -1013,16 +1023,6 @@
             <button class="pill-btn" data-cat="rovers-away" onclick="setFilter('rovers-away')">Rovers Away</button>
           </div>
           <div class="panel-body" id="scheduleList"></div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-header">
-            <h3 class="panel-title">📝 Recent Stars &amp; Notes</h3>
-            <button class="text-link-btn" onclick="clearOldLogs()">Clear log</button>
-          </div>
-          <div class="panel-body">
-            <div class="log-list" id="logList"></div>
-          </div>
         </div>
       </section>
     </main>
