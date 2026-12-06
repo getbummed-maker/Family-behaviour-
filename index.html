@@ -79,6 +79,102 @@
       background: none;
     }
 
+    /* Lock Screen */
+    .lock-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(160deg, #eef2ff 0%, #f4f6fb 50%, #fff1f2 100%);
+    }
+
+    .lock-card {
+      background: #fff;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-light);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lock-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--rose-500), var(--sky-500));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lock-card h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .lock-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-light);
+      font-size: 16px;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .lock-input:focus {
+      outline: none;
+      border-color: var(--indigo-500);
+    }
+
+    .lock-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      background: var(--indigo-500);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+
+    .lock-btn:disabled {
+      opacity: 0.65;
+    }
+
+    .lock-error {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--rose-600);
+      min-height: 18px;
+    }
+
+    .app-shell {
+      display: none;
+    }
+
+    .app-shell.unlocked {
+      display: block;
+    }
+
     /* Header */
     .app-header {
       background: var(--bg-card);
@@ -137,6 +233,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .sync-pill {
@@ -171,10 +268,10 @@
     }
 
     .icon-btn {
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 10px;
       background: #f1f5f9;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-main);
       transition: background 0.15s;
@@ -217,13 +314,8 @@
       flex-direction: column;
     }
 
-    .kid-card.rosie {
-      border-color: var(--rose-200);
-    }
-
-    .kid-card.zander {
-      border-color: var(--sky-200);
-    }
+    .kid-card.rosie { border-color: var(--rose-200); }
+    .kid-card.zander { border-color: var(--sky-200); }
 
     .kid-header {
       padding: 16px;
@@ -296,9 +388,7 @@
     .kid-card.rosie .star-num { color: var(--rose-600); }
     .kid-card.zander .star-num { color: var(--sky-600); }
 
-    .star-emoji {
-      font-size: 22px;
-    }
+    .star-emoji { font-size: 22px; }
 
     .kid-body {
       padding: 16px;
@@ -308,7 +398,6 @@
       flex: 1;
     }
 
-    /* Progress bar */
     .progress-wrap {
       display: flex;
       flex-direction: column;
@@ -356,7 +445,6 @@
       border: 1px solid var(--amber-200);
     }
 
-    /* Quick star buttons */
     .main-controls {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -372,12 +460,10 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.1s, filter 0.15s;
+      transition: transform 0.1s;
     }
 
-    .btn-big:active {
-      transform: scale(0.97);
-    }
+    .btn-big:active { transform: scale(0.97); }
 
     .btn-add {
       background: var(--emerald-600);
@@ -405,18 +491,9 @@
       background: #f1f5f9;
       color: var(--text-main);
       border: 1px solid var(--border-light);
-      transition: background 0.15s, transform 0.1s;
     }
 
-    .chip-btn:active {
-      transform: scale(0.96);
-    }
-
-    .chip-btn.pos:hover {
-      background: var(--emerald-50);
-      border-color: var(--emerald-100);
-      color: var(--emerald-700);
-    }
+    .chip-btn:active { transform: scale(0.96); }
 
     .chip-btn.neg {
       background: #fff5f5;
@@ -446,7 +523,7 @@
       color: var(--text-main);
     }
 
-    /* Bottom Two-Column Panels: Schedule & Recent Log */
+    /* Bottom Two-Column Panels */
     .bottom-grid {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
@@ -455,9 +532,7 @@
     }
 
     @media (max-width: 860px) {
-      .bottom-grid {
-        grid-template-columns: 1fr;
-      }
+      .bottom-grid { grid-template-columns: 1fr; }
     }
 
     .panel {
@@ -497,10 +572,6 @@
       font-weight: 700;
     }
 
-    .btn-primary-sm:hover {
-      background: var(--indigo-700);
-    }
-
     .filter-pills {
       display: flex;
       flex-wrap: wrap;
@@ -515,7 +586,6 @@
       font-weight: 700;
       background: #f1f5f9;
       color: #475569;
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .pill-btn.active {
@@ -536,9 +606,7 @@
       gap: 8px;
     }
 
-    .date-group.is-past {
-      opacity: 0.6;
-    }
+    .date-group.is-past { opacity: 0.55; }
 
     .date-heading {
       display: flex;
@@ -602,6 +670,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
     }
 
     .cat-tag {
@@ -627,12 +696,11 @@
       color: var(--rose-600);
     }
 
-    /* Activity Log */
     .log-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 460px;
+      max-height: 480px;
       overflow-y: auto;
     }
 
@@ -662,27 +730,11 @@
       flex-shrink: 0;
     }
 
-    .log-delta.pos {
-      background: var(--emerald-100);
-      color: var(--emerald-700);
-    }
+    .log-delta.pos { background: var(--emerald-100); color: var(--emerald-700); }
+    .log-delta.neg { background: var(--rose-100); color: var(--rose-700); }
 
-    .log-delta.neg {
-      background: var(--rose-100);
-      color: var(--rose-700);
-    }
-
-    .log-text {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .log-time {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
+    .log-text { font-size: 13px; font-weight: 700; color: var(--text-main); }
+    .log-time { font-size: 11px; color: var(--text-muted); font-weight: 500; }
 
     .empty-state {
       text-align: center;
@@ -690,6 +742,14 @@
       color: var(--text-muted);
       font-size: 13px;
       font-weight: 600;
+    }
+
+    .toggle-past-btn {
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--indigo-500);
+      padding: 4px 8px;
     }
 
     /* Modals */
@@ -704,9 +764,7 @@
       z-index: 100;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
       background: #fff;
@@ -725,11 +783,7 @@
       justify-content: space-between;
     }
 
-    .modal-head h3 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-    }
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
 
     .modal-body {
       padding: 16px;
@@ -738,17 +792,8 @@
       gap: 12px;
     }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
 
     .field input, .field select {
       padding: 10px 12px;
@@ -789,7 +834,6 @@
       font-weight: 700;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -807,163 +851,182 @@
       white-space: nowrap;
     }
 
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
 
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-icon">⭐</div>
-        <div>
-          <h1 class="brand-title">Rosie &amp; Zander</h1>
-          <div class="brand-sub" id="todayLabel">Family Behaviour Chart &amp; Diary</div>
+  <!-- Passcode Lock Screen -->
+  <section id="lockScreen" class="lock-screen">
+    <form class="lock-card" onsubmit="submitPasscode(event)">
+      <div class="lock-icon">🔒</div>
+      <h1>Family Chart Locked</h1>
+      <p>Enter your family passcode to unlock Rosie &amp; Zander's chart and diary.</p>
+      <input
+        id="passcodeInput"
+        class="lock-input"
+        type="password"
+        autocomplete="current-password"
+        placeholder="Enter passcode"
+        required
+      />
+      <button id="unlockBtn" type="submit" class="lock-btn">Unlock Chart</button>
+      <div id="lockError" class="lock-error"></div>
+    </form>
+  </section>
+
+  <!-- Main App Shell (hidden until passcode verified by Firebase) -->
+  <div id="appShell" class="app-shell">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-icon">⭐</div>
+          <div>
+            <h1 class="brand-title">Rosie &amp; Zander</h1>
+            <div class="brand-sub" id="todayLabel">Family Behaviour Chart &amp; Diary</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="syncPill" class="sync-pill syncing" onclick="manualSync()" title="Tap to refresh sync">
+            <span id="syncDot">🟡</span>
+            <span id="syncText">Connecting…</span>
+          </button>
+          <button class="icon-btn" onclick="openSettingsModal()">⚙️ Goals</button>
+          <button class="icon-btn" onclick="lockApp()" title="Lock app">🔒 Lock</button>
         </div>
       </div>
-      <div class="header-actions">
-        <button id="syncPill" class="sync-pill syncing" onclick="manualSync()" title="Tap to refresh sync">
-          <span id="syncDot">🟡</span>
-          <span id="syncText">Connecting…</span>
-        </button>
-        <button class="icon-btn" onclick="openSettingsModal()">⚙️ Goals</button>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="container">
-    <!-- Side-by-side child cards -->
-    <section class="kids-grid">
-      <!-- Rosie -->
-      <article class="kid-card rosie">
-        <div class="kid-header">
-          <div class="kid-id">
-            <div class="kid-avatar">👧</div>
-            <div>
-              <h2 class="kid-name">Rosie</h2>
-              <div class="kid-goal-label" id="rosieGoalLabel">Reward target: 20 stars</div>
+    <main class="container">
+      <!-- Side-by-side child cards -->
+      <section class="kids-grid">
+        <!-- Rosie -->
+        <article class="kid-card rosie">
+          <div class="kid-header">
+            <div class="kid-id">
+              <div class="kid-avatar">👧</div>
+              <div>
+                <h2 class="kid-name">Rosie</h2>
+                <div class="kid-goal-label" id="rosieGoalLabel">Reward target: 20 stars</div>
+              </div>
+            </div>
+            <div class="star-counter">
+              <span class="star-num" id="rosieStars">0</span>
+              <span class="star-emoji">⭐</span>
             </div>
           </div>
-          <div class="star-counter">
-            <span class="star-num" id="rosieStars">0</span>
-            <span class="star-emoji">⭐</span>
-          </div>
-        </div>
-        <div class="kid-body">
-          <div class="progress-wrap">
-            <div class="progress-meta">
-              <span id="rosieProgressText">0 / 20 stars</span>
-              <span id="rosieRewardName">🎁 Reward</span>
+          <div class="kid-body">
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span id="rosieProgressText">0 / 20 stars</span>
+                <span id="rosieRewardName">🎁 Reward</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="rosieBar" style="width: 0%"></div>
+              </div>
+              <div class="reward-ready" id="rosieReady" style="display:none;">🎉 Reward unlocked! Time to celebrate!</div>
             </div>
-            <div class="progress-track">
-              <div class="progress-fill" id="rosieBar" style="width: 0%"></div>
+
+            <div class="main-controls">
+              <button class="btn-big btn-add" onclick="addStars('rosie', 1, 'Great behaviour')">+1 Star ⭐</button>
+              <button class="btn-big btn-sub" onclick="addStars('rosie', -1, 'Warning / lost star')">-1 Star</button>
             </div>
-            <div class="reward-ready" id="rosieReady" style="display:none;">🎉 Reward unlocked! Time to celebrate!</div>
-          </div>
 
-          <div class="main-controls">
-            <button class="btn-big btn-add" onclick="addStars('rosie', 1, 'Great behaviour')">+1 Star ⭐</button>
-            <button class="btn-big btn-sub" onclick="addStars('rosie', -1, 'Warning / lost star')">-1 Star</button>
-          </div>
+            <div class="quick-reasons">
+              <button class="chip-btn pos" onclick="addStars('rosie', 1, 'Good listening')">👂 Listening</button>
+              <button class="chip-btn pos" onclick="addStars('rosie', 1, 'Tidy room / helping')">🧹 Helping</button>
+              <button class="chip-btn pos" onclick="addStars('rosie', 1, 'Reading / homework')">📚 Reading</button>
+              <button class="chip-btn pos" onclick="addStars('rosie', 1, 'Kind to Zander')">💛 Kindness</button>
+              <button class="chip-btn pos" onclick="addStars('rosie', 2, 'Superstar effort!')">🌟 +2 Bonus</button>
+              <button class="chip-btn neg" onclick="openCustomStarModal('rosie')">✏️ Custom note</button>
+            </div>
 
-          <div class="quick-reasons">
-            <button class="chip-btn pos" onclick="addStars('rosie', 1, 'Good listening')">👂 Listening</button>
-            <button class="chip-btn pos" onclick="addStars('rosie', 1, 'Tidy room / helping')">🧹 Helping</button>
-            <button class="chip-btn pos" onclick="addStars('rosie', 1, 'Reading / homework')">📚 Reading</button>
-            <button class="chip-btn pos" onclick="addStars('rosie', 1, 'Kind to Zander')">💛 Kindness</button>
-            <button class="chip-btn pos" onclick="addStars('rosie', 2, 'Superstar effort!')">🌟 +2 Bonus</button>
-            <button class="chip-btn neg" onclick="openCustomStarModal('rosie')">✏️ Custom note</button>
-          </div>
-
-          <div class="kid-footer">
-            <button class="text-link-btn" onclick="redeemReward('rosie')">🎁 Cash in reward</button>
-            <button class="text-link-btn" onclick="resetKid('rosie')">↺ Reset to 0</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- Zander -->
-      <article class="kid-card zander">
-        <div class="kid-header">
-          <div class="kid-id">
-            <div class="kid-avatar">🦖</div>
-            <div>
-              <h2 class="kid-name">Zander</h2>
-              <div class="kid-goal-label" id="zanderGoalLabel">Reward target: 20 stars</div>
+            <div class="kid-footer">
+              <button class="text-link-btn" onclick="redeemReward('rosie')">🎁 Cash in reward</button>
+              <button class="text-link-btn" onclick="resetKid('rosie')">↺ Reset to 0</button>
             </div>
           </div>
-          <div class="star-counter">
-            <span class="star-num" id="zanderStars">0</span>
-            <span class="star-emoji">⭐</span>
-          </div>
-        </div>
-        <div class="kid-body">
-          <div class="progress-wrap">
-            <div class="progress-meta">
-              <span id="zanderProgressText">0 / 20 stars</span>
-              <span id="zanderRewardName">🎁 Reward</span>
+        </article>
+
+        <!-- Zander -->
+        <article class="kid-card zander">
+          <div class="kid-header">
+            <div class="kid-id">
+              <div class="kid-avatar">🦖</div>
+              <div>
+                <h2 class="kid-name">Zander</h2>
+                <div class="kid-goal-label" id="zanderGoalLabel">Reward target: 20 stars</div>
+              </div>
             </div>
-            <div class="progress-track">
-              <div class="progress-fill" id="zanderBar" style="width: 0%"></div>
+            <div class="star-counter">
+              <span class="star-num" id="zanderStars">0</span>
+              <span class="star-emoji">⭐</span>
             </div>
-            <div class="reward-ready" id="zanderReady" style="display:none;">🎉 Reward unlocked! Time to celebrate!</div>
           </div>
+          <div class="kid-body">
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span id="zanderProgressText">0 / 20 stars</span>
+                <span id="zanderRewardName">🎁 Reward</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="zanderBar" style="width: 0%"></div>
+              </div>
+              <div class="reward-ready" id="zanderReady" style="display:none;">🎉 Reward unlocked! Time to celebrate!</div>
+            </div>
 
-          <div class="main-controls">
-            <button class="btn-big btn-add" onclick="addStars('zander', 1, 'Great behaviour')">+1 Star ⭐</button>
-            <button class="btn-big btn-sub" onclick="addStars('zander', -1, 'Warning / lost star')">-1 Star</button>
+            <div class="main-controls">
+              <button class="btn-big btn-add" onclick="addStars('zander', 1, 'Great behaviour')">+1 Star ⭐</button>
+              <button class="btn-big btn-sub" onclick="addStars('zander', -1, 'Warning / lost star')">-1 Star</button>
+            </div>
+
+            <div class="quick-reasons">
+              <button class="chip-btn pos" onclick="addStars('zander', 1, 'Good listening')">👂 Listening</button>
+              <button class="chip-btn pos" onclick="addStars('zander', 1, 'Tidying toys')">🧹 Tidying</button>
+              <button class="chip-btn pos" onclick="addStars('zander', 1, 'Ready on time')">👟 Ready</button>
+              <button class="chip-btn pos" onclick="addStars('zander', 1, 'Kind to Rosie')">💙 Kindness</button>
+              <button class="chip-btn pos" onclick="addStars('zander', 2, 'Superstar effort!')">🌟 +2 Bonus</button>
+              <button class="chip-btn neg" onclick="openCustomStarModal('zander')">✏️ Custom note</button>
+            </div>
+
+            <div class="kid-footer">
+              <button class="text-link-btn" onclick="redeemReward('zander')">🎁 Cash in reward</button>
+              <button class="text-link-btn" onclick="resetKid('zander')">↺ Reset to 0</button>
+            </div>
           </div>
+        </article>
+      </section>
 
-          <div class="quick-reasons">
-            <button class="chip-btn pos" onclick="addStars('zander', 1, 'Good listening')">👂 Listening</button>
-            <button class="chip-btn pos" onclick="addStars('zander', 1, 'Tidying toys')">🧹 Tidying</button>
-            <button class="chip-btn pos" onclick="addStars('zander', 1, 'Ready on time')">👟 Ready</button>
-            <button class="chip-btn pos" onclick="addStars('zander', 1, 'Kind to Rosie')">💙 Kindness</button>
-            <button class="chip-btn pos" onclick="addStars('zander', 2, 'Superstar effort!')">🌟 +2 Bonus</button>
-            <button class="chip-btn neg" onclick="openCustomStarModal('zander')">✏️ Custom note</button>
+      <!-- Bottom Grid: What's On Schedule & Star Diary -->
+      <section class="bottom-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">📅 What's On</h3>
+            <button class="btn-primary-sm" onclick="openEventModal()">+ Add Event</button>
           </div>
+          <div class="filter-pills" id="filterPills">
+            <button class="pill-btn active" data-cat="all" onclick="setFilter('all')">All</button>
+            <button class="pill-btn" data-cat="arbor" onclick="setFilter('arbor')">Arbor</button>
+            <button class="pill-btn" data-cat="school" onclick="setFilter('school')">St Paul's</button>
+            <button class="pill-btn" data-cat="kids" onclick="setFilter('kids')">Kids &amp; Family</button>
+            <button class="pill-btn" data-cat="rovers-home" onclick="setFilter('rovers-home')">Rovers Home</button>
+            <button class="pill-btn" data-cat="rovers-away" onclick="setFilter('rovers-away')">Rovers Away</button>
+          </div>
+          <div class="panel-body" id="scheduleList"></div>
+        </div>
 
-          <div class="kid-footer">
-            <button class="text-link-btn" onclick="redeemReward('zander')">🎁 Cash in reward</button>
-            <button class="text-link-btn" onclick="resetKid('zander')">↺ Reset to 0</button>
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">📝 Recent Stars &amp; Notes</h3>
+            <button class="text-link-btn" onclick="clearOldLogs()">Clear log</button>
+          </div>
+          <div class="panel-body">
+            <div class="log-list" id="logList"></div>
           </div>
         </div>
-      </article>
-    </section>
-
-    <!-- Bottom Grid: What's On Schedule & Star Diary -->
-    <section class="bottom-grid">
-      <!-- What's On -->
-      <div class="panel">
-        <div class="panel-header">
-          <h3 class="panel-title">📅 What's On</h3>
-          <button class="btn-primary-sm" onclick="openEventModal()">+ Add Event</button>
-        </div>
-        <div class="filter-pills" id="filterPills">
-          <button class="pill-btn active" data-cat="all" onclick="setFilter('all')">All</button>
-          <button class="pill-btn" data-cat="arbor" onclick="setFilter('arbor')">Arbor</button>
-          <button class="pill-btn" data-cat="school" onclick="setFilter('school')">St Paul's</button>
-          <button class="pill-btn" data-cat="kids" onclick="setFilter('kids')">Kids &amp; Family</button>
-          <button class="pill-btn" data-cat="rovers-home" onclick="setFilter('rovers-home')">Rovers Home</button>
-          <button class="pill-btn" data-cat="rovers-away" onclick="setFilter('rovers-away')">Rovers Away</button>
-        </div>
-        <div class="panel-body" id="scheduleList"></div>
-      </div>
-
-      <!-- Recent Star Log -->
-      <div class="panel">
-        <div class="panel-header">
-          <h3 class="panel-title">📝 Recent Stars &amp; Notes</h3>
-          <button class="text-link-btn" onclick="clearOldLogs()">Clear log</button>
-        </div>
-        <div class="panel-body">
-          <div class="log-list" id="logList"></div>
-        </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <!-- Custom Star Modal -->
   <div class="modal-backdrop" id="customStarModal">
@@ -1081,20 +1144,91 @@
 
   <script>
     // =========================================================
-    // Firebase Realtime Database Configuration (kids-reward-41955)
+    // Firebase Realtime Database (Vault-Locked by Passcode)
     // =========================================================
     const DB_CANDIDATES = [
       'https://kids-reward-41955-default-rtdb.europe-west1.firebasedatabase.app',
       'https://kids-reward-41955-default-rtdb.firebaseio.com'
     ];
-    const DB_PATH = '/family_chart_v1.json';
-    const STORAGE_KEY = 'rosie_zander_chart_v1';
+    const STORAGE_KEY = 'rosie_zander_chart_v2';
+    const PASSCODE_KEY = 'rosie_zander_vault_code';
+    const DB_BASE_KEY = 'rosie_zander_db_base';
 
-    let activeDbBase = localStorage.getItem('rosie_zander_db_base') || null;
+    let activeDbBase = localStorage.getItem(DB_BASE_KEY) || null;
+    let activePasscode = localStorage.getItem(PASSCODE_KEY) || '';
     let sseSource = null;
     let pollTimer = null;
     let isSaving = false;
     let activeFilter = 'all';
+    let showPastEvents = false;
+
+    const STARTER_EVENTS = [
+      // Arbor Wraparound Bookings (from Google Calendar)
+      { id: 'arb-1207-am', title: 'Breakfast Club – Rosie & Zander', date: '2026-12-07', time: '07:30–08:45', cat: 'arbor', notes: 'Go Beyond wraparound (£5/child)' },
+      { id: 'arb-1207-pm', title: 'After School Club – Rosie & Zander', date: '2026-12-07', time: '15:15–18:00', cat: 'arbor', notes: 'Go Beyond wraparound' },
+      { id: 'arb-1208-am', title: 'Breakfast Club – Rosie & Zander', date: '2026-12-08', time: '07:30–08:45', cat: 'arbor', notes: 'Go Beyond wraparound (£5/child)' },
+      { id: 'arb-1208-pm', title: 'After School Club – Rosie & Zander', date: '2026-12-08', time: '15:15–18:00', cat: 'arbor', notes: 'Go Beyond wraparound' },
+      { id: 'arb-1209-pm', title: 'After School Club – Rosie & Zander', date: '2026-12-09', time: '15:15–18:00', cat: 'arbor', notes: 'Go Beyond wraparound' },
+      { id: 'arb-1210-pm', title: 'After School Club – Rosie & Zander', date: '2026-12-10', time: '15:15–18:00', cat: 'arbor', notes: 'Go Beyond wraparound' },
+      { id: 'arb-1211-pm', title: 'After School Club – Rosie & Zander', date: '2026-12-11', time: '15:15–18:00', cat: 'arbor', notes: 'Go Beyond wraparound' },
+
+      // St Paul's School Dates (from Google Calendar)
+      { id: 'sch-1206', title: "Christmas Fair – EYFS Performing in Church", date: '2026-12-06', time: 'All Day', cat: 'school', notes: "St Paul's Church, Hoddlesden" },
+      { id: 'sch-1215-am', title: "Carol Concert – Rosie (afternoon)", date: '2026-12-15', time: '13:30', cat: 'school', notes: "St Paul's" },
+      { id: 'sch-1215-pm', title: "KS2 Carol Concert – St Paul's (evening)", date: '2026-12-15', time: '18:00', cat: 'school', notes: "Second performance" },
+      { id: 'sch-1216', title: "Christmas Dinner & Christmas Jumper Day", date: '2026-12-16', time: 'All Day', cat: 'school', notes: "St Paul's" },
+      { id: 'sch-1217', title: "Christmas Party Day", date: '2026-12-17', time: 'All Day', cat: 'school', notes: "St Paul's" },
+      { id: 'sch-1218', title: "Behaviour Treat Day – Christmas Carnival", date: '2026-12-18', time: 'All Day', cat: 'school', notes: "St Paul's" },
+      { id: 'sch-1221', title: "St Paul's Christmas Holiday Starts", date: '2026-12-21', time: '21 Dec – 1 Jan', cat: 'school', notes: 'School closed for Christmas' },
+      { id: 'sch-0104', title: "St Paul's INSET Day", date: '2027-01-04', time: 'All Day', cat: 'school', notes: 'Staff training — back Tue 5 Jan' },
+      { id: 'sch-0215', title: "St Paul's Half Term Holiday", date: '2027-02-15', time: '15 – 19 Feb', cat: 'school', notes: 'School closed' },
+      { id: 'sch-0316', title: "St Paul's Governor Meeting", date: '2027-03-16', time: '17:35', cat: 'school', notes: 'Teams meeting' },
+      { id: 'sch-0326', title: "St Paul's Easter Holiday Starts", date: '2027-03-26', time: '26 Mar – 9 Apr', cat: 'school', notes: 'INSET Mon 12 Apr, back Tue 13 Apr' },
+      { id: 'sch-0412', title: "St Paul's INSET Day", date: '2027-04-12', time: 'All Day', cat: 'school', notes: 'Staff training — back Tue 13 Apr' },
+      { id: 'sch-0531', title: "St Paul's Half Term (Whitsun)", date: '2027-05-31', time: '31 May – 4 Jun', cat: 'school', notes: 'School closed' },
+      { id: 'sch-0607', title: "St Paul's INSET Day", date: '2027-06-07', time: 'All Day', cat: 'school', notes: 'Staff training' },
+      { id: 'sch-0719', title: "St Paul's INSET Days", date: '2027-07-19', time: '19 – 21 Jul', cat: 'school', notes: "Kids' last day of term Fri 16 Jul" },
+      { id: 'sch-0722', title: "St Paul's Summer Holiday Starts", date: '2027-07-22', time: 'All Day', cat: 'school', notes: 'First day of summer holidays' },
+
+      // Kids & Family
+      { id: 'kid-1208', title: 'Zander Squirrels', date: '2026-12-08', time: '17:00', cat: 'kids', notes: 'Weekly Tuesdays' },
+      { id: 'kid-1211', title: 'Zander Football', date: '2026-12-11', time: '18:00–18:45', cat: 'kids', notes: 'Sudell Road' },
+      { id: 'kid-1215', title: 'Zander Squirrels', date: '2026-12-15', time: '17:00', cat: 'kids', notes: '' },
+      { id: 'kid-1219', title: 'Lapland Family Trip! ❄️🎅', date: '2026-12-19', time: 'Departure', cat: 'kids', notes: 'Thermals, mittens & passports' },
+      { id: 'kid-0109', title: "Millie's Party (Kids)", date: '2027-01-09', time: '18:00', cat: 'kids', notes: '' },
+      { id: 'kid-0123', title: 'Family Silent Disco', date: '2027-01-23', time: '13:00–15:00', cat: 'kids', notes: '' },
+      { id: 'kid-0227', title: 'Rosie Dance School Show', date: '2027-02-27', time: 'All Day', cat: 'kids', notes: '' },
+      { id: 'kid-0519', title: 'Kids Dentist', date: '2027-05-19', time: '17:00', cat: 'kids', notes: '' },
+
+      // Blackburn Rovers 2026/27 Remaining Championship Fixtures
+      { id: 'rov-20', title: 'Rovers vs Norwich City', date: '2026-12-08', time: '19:45', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-21', title: 'Rovers vs Derby County', date: '2026-12-12', time: '15:00', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-22', title: 'Southampton vs Rovers', date: '2026-12-19', time: '15:00', cat: 'rovers-away', notes: "St Mary's Stadium" },
+      { id: 'rov-23', title: 'Rovers vs Birmingham City', date: '2026-12-26', time: '15:00', cat: 'rovers-home', notes: 'Ewood Park • Boxing Day' },
+      { id: 'rov-24', title: 'Wrexham vs Rovers', date: '2026-12-29', time: '18:00', cat: 'rovers-away', notes: 'Racecourse Ground' },
+      { id: 'rov-25', title: 'Derby County vs Rovers', date: '2027-01-01', time: '15:00', cat: 'rovers-away', notes: 'Pride Park' },
+      { id: 'rov-26', title: 'Rovers vs West Brom', date: '2027-01-16', time: '15:00', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-27', title: 'Rovers vs Swansea City', date: '2027-01-23', time: '15:00', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-28', title: 'Stoke City vs Rovers', date: '2027-01-26', time: '19:45', cat: 'rovers-away', notes: 'bet365 Stadium' },
+      { id: 'rov-29', title: 'West Ham vs Rovers', date: '2027-01-30', time: '15:00', cat: 'rovers-away', notes: 'London Stadium' },
+      { id: 'rov-30', title: 'Rovers vs Burnley', date: '2027-02-07', time: '12:00', cat: 'rovers-home', notes: 'Ewood Park • East Lancs Derby!' },
+      { id: 'rov-31', title: 'Millwall vs Rovers', date: '2027-02-13', time: '12:30', cat: 'rovers-away', notes: 'The Den' },
+      { id: 'rov-32', title: 'Rovers vs Bristol City', date: '2027-02-16', time: '20:00', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-33', title: 'Rovers vs Portsmouth', date: '2027-02-20', time: '15:00', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-34', title: 'Cardiff City vs Rovers', date: '2027-02-27', time: '15:00', cat: 'rovers-away', notes: 'Cardiff City Stadium' },
+      { id: 'rov-35', title: 'Middlesbrough vs Rovers', date: '2027-03-02', time: '19:45', cat: 'rovers-away', notes: 'Riverside Stadium' },
+      { id: 'rov-36', title: 'Rovers vs Wolves', date: '2027-03-06', time: '15:00', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-37', title: 'Charlton Athletic vs Rovers', date: '2027-03-13', time: '15:00', cat: 'rovers-away', notes: 'The Valley' },
+      { id: 'rov-38', title: 'Rovers vs Bolton Wanderers', date: '2027-03-17', time: '19:45', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-39', title: 'Birmingham City vs Rovers', date: '2027-03-20', time: '15:00', cat: 'rovers-away', notes: "St Andrew's" },
+      { id: 'rov-40', title: 'Rovers vs Southampton', date: '2027-04-03', time: '15:00', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-41', title: 'Sheffield United vs Rovers', date: '2027-04-07', time: '19:45', cat: 'rovers-away', notes: 'Bramall Lane' },
+      { id: 'rov-42', title: 'Rovers vs Preston North End', date: '2027-04-10', time: '15:00', cat: 'rovers-home', notes: 'Ewood Park • Lancashire Derby' },
+      { id: 'rov-43', title: 'QPR vs Rovers', date: '2027-04-17', time: '15:00', cat: 'rovers-away', notes: 'Loftus Road' },
+      { id: 'rov-44', title: 'Rovers vs Lincoln City', date: '2027-04-21', time: '19:45', cat: 'rovers-home', notes: 'Ewood Park • Season tickets' },
+      { id: 'rov-45', title: 'Norwich City vs Rovers', date: '2027-04-24', time: '15:00', cat: 'rovers-away', notes: 'Carrow Road' },
+      { id: 'rov-46', title: 'Rovers vs Watford', date: '2027-05-01', time: '12:30', cat: 'rovers-home', notes: 'Ewood Park • Final Day' }
+    ];
 
     const DEFAULT_STATE = {
       updatedAt: 0,
@@ -1103,27 +1237,19 @@
         zander: { stars: 0, goal: 20, reward: 'Treat / Dino Prize' }
       },
       logs: [],
-      events: [
-        {
-          id: 'ev-lapland',
-          title: 'Lapland Family Trip! ❄️🎅',
-          date: '2026-12-19',
-          time: 'Departure',
-          cat: 'kids',
-          notes: 'Thermal layers, mittens & passports'
-        }
-      ]
+      events: STARTER_EVENTS
     };
 
     let state = loadLocalState();
 
+    function getVaultPath(code) {
+      return `/vault/${encodeURIComponent(code)}.json`;
+    }
+
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return mergeWithDefaults(parsed);
-        }
+        if (raw) return mergeWithDefaults(JSON.parse(raw));
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
@@ -1150,9 +1276,7 @@
     }
 
     function saveLocalState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
     function setSyncStatus(mode, text) {
@@ -1173,49 +1297,105 @@
     }
 
     // =========================================================
-    // Firebase Discovery, Live SSE Stream & Polling
+    // Passcode Verification & Firebase Vault Sync
     // =========================================================
-    async function resolveDatabaseBase() {
+    async function verifyPasscode(code) {
+      if (!code || /[.#$\[\]\/]/.test(code)) {
+        return { ok: false, reason: 'Use letters and numbers only (no spaces or symbols).' };
+      }
       const order = activeDbBase
         ? [activeDbBase, ...DB_CANDIDATES.filter(u => u !== activeDbBase)]
         : DB_CANDIDATES;
 
+      let sawAuthDeny = false;
       for (const base of order) {
         try {
-          const res = await fetch(base + DB_PATH, { method: 'GET', cache: 'no-store' });
+          const res = await fetch(base + getVaultPath(code), { method: 'GET', cache: 'no-store' });
           if (res.ok) {
             activeDbBase = base;
-            localStorage.setItem('rosie_zander_db_base', base);
+            localStorage.setItem(DB_BASE_KEY, base);
             const remoteData = await res.json();
             return { ok: true, data: remoteData };
           }
           if (res.status === 401 || res.status === 403) {
-            return { ok: false, reason: 'Rules expired (403)' };
+            sawAuthDeny = true;
           }
-        } catch (e) {
-          // try next candidate
+        } catch (e) {}
+      }
+      if (sawAuthDeny) return { ok: false, reason: 'Incorrect passcode (or Firebase rules not updated yet).' };
+      return { ok: false, reason: 'Could not reach Firebase — check your internet connection.' };
+    }
+
+    async function submitPasscode(e) {
+      e.preventDefault();
+      const input = document.getElementById('passcodeInput');
+      const errEl = document.getElementById('lockError');
+      const btn = document.getElementById('unlockBtn');
+      const code = input.value.trim();
+
+      errEl.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Checking…';
+
+      const check = await verifyPasscode(code);
+      btn.disabled = false;
+      btn.textContent = 'Unlock Chart';
+
+      if (!check.ok) {
+        errEl.textContent = check.reason;
+        return;
+      }
+
+      activePasscode = code;
+      localStorage.setItem(PASSCODE_KEY, code);
+      input.value = '';
+      unlockUI(check.data);
+    }
+
+    async function unlockUI(initialRemoteData) {
+      document.getElementById('lockScreen').style.display = 'none';
+      document.getElementById('appShell').classList.add('unlocked');
+
+      if (initialRemoteData === null) {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        await pushStateToCloud();
+      } else if (initialRemoteData) {
+        const remote = mergeWithDefaults(initialRemoteData);
+        if (remote.updatedAt >= state.updatedAt || !state.events.length) {
+          state = remote;
+          saveLocalState();
+        } else {
+          await pushStateToCloud();
         }
       }
-      return { ok: false, reason: 'Offline' };
+
+      renderAll();
+      setSyncStatus('live', 'Live Sync');
+      startLiveStream();
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(pullStateFromCloud, 4000);
+    }
+
+    function lockApp() {
+      if (sseSource) { sseSource.close(); sseSource = null; }
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      activePasscode = '';
+      localStorage.removeItem(PASSCODE_KEY);
+      document.getElementById('appShell').classList.remove('unlocked');
+      document.getElementById('lockScreen').style.display = 'flex';
+      document.getElementById('lockError').textContent = '';
     }
 
     async function pushStateToCloud() {
+      if (!activePasscode || !activeDbBase) return;
       state.updatedAt = Date.now();
       saveLocalState();
       renderAll();
 
-      if (!activeDbBase) {
-        const probe = await resolveDatabaseBase();
-        if (!probe.ok) {
-          setSyncStatus('offline', probe.reason);
-          return;
-        }
-      }
-
       isSaving = true;
       setSyncStatus('syncing', 'Saving…');
       try {
-        const res = await fetch(activeDbBase + DB_PATH, {
+        const res = await fetch(activeDbBase + getVaultPath(activePasscode), {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(state)
@@ -1223,8 +1403,8 @@
         if (res.ok) {
           setSyncStatus('live', 'Live Sync');
         } else if (res.status === 401 || res.status === 403) {
-          setSyncStatus('offline', 'Rules Locked');
-          showToast('Firebase rules locked — update in Console');
+          setSyncStatus('offline', 'Passcode Rejected');
+          lockApp();
         } else {
           setSyncStatus('offline', 'Sync Error');
         }
@@ -1236,11 +1416,11 @@
     }
 
     async function pullStateFromCloud() {
-      if (isSaving || !activeDbBase) return;
+      if (isSaving || !activePasscode || !activeDbBase) return;
       try {
-        const res = await fetch(activeDbBase + DB_PATH, { cache: 'no-store' });
+        const res = await fetch(activeDbBase + getVaultPath(activePasscode), { cache: 'no-store' });
         if (!res.ok) {
-          if (res.status === 401 || res.status === 403) setSyncStatus('offline', 'Rules Locked');
+          if (res.status === 401 || res.status === 403) lockApp();
           return;
         }
         const remote = await res.json();
@@ -1262,13 +1442,10 @@
     }
 
     function startLiveStream() {
-      if (!activeDbBase || typeof EventSource === 'undefined') return;
-      if (sseSource) {
-        sseSource.close();
-        sseSource = null;
-      }
+      if (!activeDbBase || !activePasscode || typeof EventSource === 'undefined') return;
+      if (sseSource) { sseSource.close(); sseSource = null; }
       try {
-        sseSource = new EventSource(activeDbBase + DB_PATH);
+        sseSource = new EventSource(activeDbBase + getVaultPath(activePasscode));
         sseSource.addEventListener('put', (e) => {
           try {
             const payload = JSON.parse(e.data);
@@ -1281,42 +1458,12 @@
           } catch (err) {}
         });
         sseSource.addEventListener('patch', () => pullStateFromCloud());
-        sseSource.onerror = () => {
-          // Polling fallback will keep syncing silently
-        };
       } catch (e) {}
-    }
-
-    async function initSync() {
-      setSyncStatus('syncing', 'Connecting…');
-      const res = await resolveDatabaseBase();
-      if (res.ok) {
-        if (res.data === null) {
-          // First time ever: seed cloud with local/default state
-          await pushStateToCloud();
-        } else {
-          const remote = mergeWithDefaults(res.data);
-          if (remote.updatedAt >= state.updatedAt) {
-            state = remote;
-            saveLocalState();
-            renderAll();
-          } else {
-            await pushStateToCloud();
-          }
-        }
-        setSyncStatus('live', 'Live Sync');
-        startLiveStream();
-      } else {
-        setSyncStatus('offline', res.reason);
-      }
-
-      if (pollTimer) clearInterval(pollTimer);
-      pollTimer = setInterval(pullStateFromCloud, 4000);
     }
 
     async function manualSync() {
       setSyncStatus('syncing', 'Refreshing…');
-      await initSync();
+      await pullStateFromCloud();
       showToast('Synced!');
     }
 
@@ -1396,13 +1543,8 @@
     // =========================================================
     // Modals
     // =========================================================
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
     function openCustomStarModal(kid) {
       document.getElementById('customKid').value = kid;
@@ -1442,11 +1584,7 @@
       }
       state.events.push({
         id: 'ev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-        title,
-        date,
-        time,
-        cat,
-        notes
+        title, date, time, cat, notes
       });
       closeModal('eventModal');
       pushStateToCloud();
@@ -1482,6 +1620,11 @@
       document.querySelectorAll('#filterPills .pill-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.cat === cat);
       });
+      renderSchedule();
+    }
+
+    function togglePast() {
+      showPastEvents = !showPastEvents;
       renderSchedule();
     }
 
@@ -1528,23 +1671,31 @@
       tom.setDate(tom.getDate() + 1);
       const tomorrowIso = tom.toISOString().slice(0, 10);
 
-      const filtered = state.events
+      const allCat = state.events
         .filter(ev => activeFilter === 'all' || ev.cat === activeFilter)
         .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
 
-      if (!filtered.length) {
-        container.innerHTML = '<div class="empty-state">No events listed yet. Tap <strong>+ Add Event</strong> to add school, Arbor, or Rovers dates.</div>';
+      const pastCount = allCat.filter(ev => ev.date < todayIso).length;
+      const visible = showPastEvents ? allCat : allCat.filter(ev => ev.date >= todayIso);
+
+      let html = '';
+      if (pastCount > 0) {
+        html += `<button class="toggle-past-btn" onclick="togglePast()">${showPastEvents ? 'Hide' : 'Show'} ${pastCount} past event${pastCount === 1 ? '' : 's'}</button>`;
+      }
+
+      if (!visible.length) {
+        html += '<div class="empty-state">No upcoming events in this category. Tap <strong>+ Add Event</strong> above.</div>';
+        container.innerHTML = html;
         return;
       }
 
       const groups = {};
-      for (const ev of filtered) {
+      for (const ev of visible) {
         const key = ev.date || 'Undated';
         if (!groups[key]) groups[key] = [];
         groups[key].push(ev);
       }
 
-      let html = '';
       for (const dateKey of Object.keys(groups)) {
         const isPast = dateKey < todayIso;
         const isToday = dateKey === todayIso;
@@ -1620,21 +1771,28 @@
       renderLogs();
     }
 
-    // Close modals on backdrop tap
     document.querySelectorAll('.modal-backdrop').forEach(bg => {
       bg.addEventListener('click', (e) => {
         if (e.target === bg) bg.classList.remove('open');
       });
     });
 
-    // Header date
     document.getElementById('todayLabel').textContent = new Date().toLocaleDateString('en-GB', {
       weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
     });
 
-    // Boot
-    renderAll();
-    initSync();
+    // Auto-unlock if passcode already saved on this phone
+    (async function boot() {
+      if (activePasscode) {
+        const check = await verifyPasscode(activePasscode);
+        if (check.ok) {
+          unlockUI(check.data);
+          return;
+        }
+        localStorage.removeItem(PASSCODE_KEY);
+        activePasscode = '';
+      }
+    })();
   </script>
 </body>
 </html>
